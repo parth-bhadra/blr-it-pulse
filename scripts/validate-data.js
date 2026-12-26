@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
+import { calculateScore } from '../src/score.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DATA_DIR = join(__dirname, '..', 'data')
@@ -110,8 +111,8 @@ function validateEducation(data, file) {
 function validateScores(data, file) {
   console.log('  Checking scores.json...')
   check(file, data, 'score', 'object')
-  if (typeof data.score?.composite !== 'number') error(file, 'score.composite must be number')
-  if (data.score?.composite < 0 || data.score?.composite > 100) error(file, 'score.composite must be 0–100')
+  check(file, data.score ?? {}, 'weights', 'object')
+  check(file, data.score ?? {}, 'thresholds', 'object')
   if (!Array.isArray(data.signal_feed)) error(file, 'signal_feed must be an array')
 
   data.signal_feed?.forEach((s, i) => {
@@ -160,6 +161,24 @@ for (const file of files) {
   validateMeta(data, file)
   if (validators[file]) validators[file](data, file)
   else console.log(`  ℹ  [${file}] No specific validator — JSON parse OK`)
+}
+
+// ── risk score ────────────────────────────────────────────────────────────────
+// The dashboard calculates its score from these files, so check that it can.
+if (errors === 0) {
+  const load = name => JSON.parse(readFileSync(join(DATA_DIR, name), 'utf8'))
+  try {
+    const { composite, label } = calculateScore({
+      scores: load('scores.json'),
+      market: load('market.json'),
+      hiring: load('hiring.json'),
+      blr: load('blr-ground.json'),
+    })
+    if (Number.isFinite(composite)) console.log(`  Risk score: ${composite} (${label})`)
+    else error('score', 'A value needed for the risk score is missing')
+  } catch (e) {
+    error('score', `Could not calculate the risk score: ${e.message}`)
+  }
 }
 
 console.log()

@@ -2,60 +2,40 @@
   "_meta": {
     "description": "Bangalore ground-level economic indicators: office real estate, consumer economy proxies",
     "update_frequency": "Quarterly — community contributed",
-    "sources": ["JLL India", "CBRE South Asia", "Anarock", "BLR RTO data", "Community observation"],
+    "sources": ["Cushman & Wakefield", "JLL India", "CBRE South Asia", "Anarock", "BLR RTO data", "Community observation"],
     "last_updated": "2026-03-18",
     "updated_by": "maintainer",
     "how_to_update": "JLL and CBRE publish quarterly BLR office market reports (usually 3-4 weeks after quarter end). Check jll.co.in and cbre.co.in for 'Bengaluru Office Market'."
   },
   "commercial_realestate": {
-    "grade_a_absorption_msqft": 14.2,
-    "grade_a_absorption_prev_year": 14.1,
-    "signal": "neutral",
-    "vacancy_rate_pct": 18.4,
-    "vacancy_rate_prev_year_pct": 14.0,
+    "last_updated": "2026-09-30",
+    "period": "Q3 2026",
+    "source_url": "https://www.cushmanwakefield.com/en/india/insights/marketbeat-india/bengaluru-marketbeat",
+    "grade_a_absorption_msqft": 10.96,
+    "grade_a_absorption_prev_year": 9.46,
+    "absorption_note": "Net absorption, January to September",
+    "signal": "healthy",
+    "vacancy_rate_pct": 10.6,
+    "vacancy_rate_prev_year_pct": 9.2,
     "signal_vacancy": "warning",
+    "leasing_mix_last_updated": "2026-03-18",
     "renewal_vs_new_pct": 72,
     "note": "72% of leases are renewals not new expansions — consolidation signal",
     "coworking_occupancy_pct": 88,
     "coworking_signal": "healthy",
     "corridors": [
-      {
-        "name": "Outer Ring Road",
-        "vacancy_pct": 17.2,
-        "signal": "warning",
-        "note": "Primary IT corridor. Vacancy up from 12% in 2023."
-      },
-      {
-        "name": "Whitefield",
-        "vacancy_pct": 20.1,
-        "signal": "warning",
-        "note": "Highest vacancy in major corridor. Several large blocks unoccupied."
-      },
-      {
-        "name": "Electronic City",
-        "vacancy_pct": 16.8,
-        "signal": "warning",
-        "note": "Some anchor tenants have downsized floors."
-      },
-      {
-        "name": "Hebbal / Manyata",
-        "vacancy_pct": 14.5,
-        "signal": "neutral",
-        "note": "Relatively stable. MNC captives anchor this micro-market."
-      }
+      { "name": "Outer Ring Road", "vacancy_pct": 7.4, "signal": "neutral", "note": "6.6% in Q3 2025" },
+      { "name": "Whitefield (Peripheral East)", "vacancy_pct": 13.9, "signal": "warning", "note": "13.5% in Q3 2025" },
+      { "name": "Electronic City (Peripheral South)", "vacancy_pct": 6.8, "signal": "neutral", "note": "10.2% in Q3 2025" },
+      { "name": "Peripheral North", "vacancy_pct": 25.5, "signal": "warning", "note": "15.0% in Q3 2025. New supply." }
     ],
     "history": [
-      { "quarter": "Q1 2024", "absorption": 15.2, "vacancy": 12.1 },
-      { "quarter": "Q2 2024", "absorption": 14.8, "vacancy": 13.4 },
-      { "quarter": "Q3 2024", "absorption": 14.5, "vacancy": 14.9 },
-      { "quarter": "Q4 2024", "absorption": 14.1, "vacancy": 16.2 },
-      { "quarter": "Q1 2025", "absorption": 14.3, "vacancy": 17.0 },
-      { "quarter": "Q2 2025", "absorption": 14.0, "vacancy": 17.8 },
-      { "quarter": "Q3 2025", "absorption": 14.4, "vacancy": 18.1 },
-      { "quarter": "Q4 2025", "absorption": 14.2, "vacancy": 18.4 }
+      { "quarter": "Q3 2025", "absorption": 3.46, "vacancy": 9.2 },
+      { "quarter": "Q3 2026", "absorption": 4.03, "vacancy": 10.6 }
     ]
   },
   "consumer_economy": {
+    "last_updated": "2026-03-18",
     "residential_demand": {
       "label": "Residential demand index",
       "corridors": ["Sarjapur Road", "Hebbal", "Kanakpura Road", "Whitefield"],

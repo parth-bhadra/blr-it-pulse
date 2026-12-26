@@ -18,7 +18,7 @@ export default function Header({ lastUpdated }) {
       <div className="header-right">
         <LiveBadge />
         <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)' }}>
-          Score updated: {formatDate(lastUpdated)}
+          Latest data: {formatDate(lastUpdated)}
         </div>
         <a
           href="https://github.com/parth-bhadra/blr-it-pulse"

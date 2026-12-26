@@ -1,3 +1,4 @@
+import { formatDate } from '../dates.js'
 import { Card, CardHeader, CardBody, IndRow, TwoColGrid } from './ui.jsx'
 
 function signalDir(signal) {
@@ -8,37 +9,39 @@ function signalDir(signal) {
 
 export default function BLRGroundLayer({ blr }) {
   const { commercial_realestate: re, consumer_economy: ce } = blr
+  const absorptionChange = ((re.grade_a_absorption_msqft - re.grade_a_absorption_prev_year) / re.grade_a_absorption_prev_year) * 100
+  const vacancyRose = re.vacancy_rate_pct > re.vacancy_rate_prev_year_pct
 
   return (
     <TwoColGrid>
       {/* Real Estate */}
       <Card>
-        <CardHeader title="Commercial Real Estate · BLR" source="JLL / CBRE · quarterly" />
+        <CardHeader title="Commercial Real Estate · BLR" source={`Cushman & Wakefield · ${re.period}`} />
         <CardBody>
           <IndRow
             name="Grade A absorption"
-            meta="Total BLR office market"
+            meta={re.absorption_note}
             value={`${re.grade_a_absorption_msqft}M sq.ft`}
-            change="— Flat YoY"
-            changeDir="neutral"
+            change={`${absorptionChange < 0 ? '▼' : '▲'} ${Math.abs(absorptionChange).toFixed(0)}% YoY`}
+            changeDir={absorptionChange < 0 ? 'bad' : 'good'}
           />
           <IndRow
             name="Overall vacancy rate"
-            meta="All tech corridors"
+            meta="Grade A offices, all of Bangalore"
             value={`${re.vacancy_rate_pct}%`}
-            change={`▼ Up from ${re.vacancy_rate_prev_year_pct}% (prev year)`}
-            changeDir="bad"
+            change={`${vacancyRose ? '▼ Up' : '▲ Down'} from ${re.vacancy_rate_prev_year_pct}% (prev year)`}
+            changeDir={vacancyRose ? 'bad' : 'good'}
           />
           <IndRow
             name="Lease renewals vs new"
-            meta="Signal: expansion vs consolidation"
+            meta={`Expansion vs consolidation · ${formatDate(re.leasing_mix_last_updated)}`}
             value={`${re.renewal_vs_new_pct}% renewals`}
             change="▼ Less new expansion"
             changeDir="bad"
           />
           <IndRow
             name="Co-working occupancy"
-            meta="Brigade, WeWork-equiv, etc."
+            meta={`Brigade, WeWork-equiv, etc. · ${formatDate(re.leasing_mix_last_updated)}`}
             value={`${re.coworking_occupancy_pct}%`}
             change="▲ Startups still active"
             changeDir="good"
@@ -59,7 +62,7 @@ export default function BLRGroundLayer({ blr }) {
 
       {/* Consumer Economy */}
       <Card>
-        <CardHeader title="Consumer Economy Proxy · BLR" source="Multiple · community update" />
+        <CardHeader title="Consumer Economy Proxy · BLR" source={`Multiple · community · ${formatDate(ce.last_updated)}`} />
         <CardBody>
           <IndRow
             name="Residential demand"

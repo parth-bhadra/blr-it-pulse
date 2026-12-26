@@ -19,7 +19,7 @@ BLR IT Pulse is an open-source dashboard tracking AI disruption signals across B
 | **Fonts** | IBM Plex Mono + IBM Plex Sans |
 | **Icons** | Lucide React 0.383.0 |
 | **Utilities** | date-fns 3.3.1 |
-| **Data Scripts** | Python 3.12 + yfinance + Playwright |
+| **Data Scripts** | Python 3.12 + yfinance |
 | **Container** | Docker |
 | **Data Layer** | Static JSON files |
 | **Deployment** | GitHub Pages via GitHub Actions |
@@ -39,15 +39,15 @@ blr-it-pulse/
 │       └── data_point.yml
 │
 ├── data/                    # Tracked indicator data
-│   ├── market.json         # Nifty IT index, IT stocks, US layoffs
+│   ├── market.json         # Nifty IT index, IT stocks, global layoffs
 │   ├── hiring.json         # Job postings, campus hiring
 │   ├── blr-ground.json     # Real estate, consumer economy
 │   ├── education.json      # Placements, role risk matrix
-│   └── scores.json         # Composite risk score
+│   └── scores.json         # Score weights + signal feed
 │
 ├── scripts/
 │   ├── fetch-market-data.py   # Fetches Nifty IT index, stock prices
-│   ├── fetch-hiring-data.py   # Fetches job counts (Adzuna + Naukri)
+│   ├── fetch-hiring-data.py   # Fetches job counts (Adzuna)
 │   ├── fetch-all-data.py      # Runs both fetchers
 │   └── validate-data.js       # JSON schema validator
 │
@@ -79,7 +79,7 @@ blr-it-pulse/
 | Layer | Source File | Update Frequency | Update Method |
 |-------|-------------|------------------|---------------|
 | **Market signals** | `market.json` | Weekly (auto) | Yahoo Finance API |
-| **Hiring signals** | `hiring.json` | Monthly, plus weekly raw counts (auto) | Adzuna API + Naukri fallback |
+| **Hiring signals** | `hiring.json` | Monthly, plus weekly raw counts (auto) | Adzuna API |
 | **BLR ground truth** | `blr-ground.json` | Quarterly | Community PR |
 | **Education & placement** | `education.json` | Bi-annual | Community PR |
 
@@ -90,7 +90,7 @@ blr-it-pulse/
 | Nifty IT Index | Yahoo Finance (`^CNXIT`) | ✅ Yes |
 | Nifty 50 | Yahoo Finance (`^NSEI`) | ✅ Yes |
 | Stock prices | Yahoo Finance (TCS.NS, etc.) | ✅ Yes |
-| Job posting counts | Adzuna API + Naukri scrape | ⚠️ Partial |
+| Job posting counts | Adzuna API | ✅ Yes |
 | Campus hiring | Company press releases | ❌ Manual |
 | Ground truth | Community observations | ❌ Manual |
 
@@ -146,7 +146,7 @@ App (App.jsx)
 2. **fetch-data.yml** - Weekly (Mondays 6 AM UTC)
    - Builds Docker container
    - Fetches market data (Yahoo Finance)
-   - Fetches hiring data (Adzuna / Naukri)
+   - Fetches hiring data (Adzuna)
    - Creates PR with updated JSON files
 
 3. **validate-data.yml** - On PR to `data/**`
@@ -166,9 +166,9 @@ Fetches from Yahoo Finance:
 
 ### Hiring Data Fetcher (`scripts/fetch-hiring-data.py`)
 
-Sources (in order of preference):
-1. **Adzuna API** (primary) - Free job aggregation API
-2. **Naukri.com scraping** (fallback) - Playwright-based
+Source: **Adzuna API** - Free job aggregation API. Its terms require a credit wherever the data is published: the script writes it to `_meta.attribution`, and the hiring card shows it next to any Adzuna figure.
+
+If Adzuna is unavailable, that week has no count and the run shows a warning.
 
 Raw counts are saved in `snapshots[].job_counts` with their source and search term.
 The year-over-year figures on the dashboard change only when there is a count from

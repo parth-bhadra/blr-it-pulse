@@ -63,6 +63,7 @@ export default function MarketLayer({ market }) {
   const itChange = changeSinceStart(bse_it_index)
   const niftyChange = changeSinceStart(nifty_50)
   const itGap = itChange - niftyChange
+  const layoffChange = ((us_layoffs.ytd_2026 - us_layoffs.full_year_2025) / us_layoffs.full_year_2025) * 100
 
   const bseChartData = {
     labels: bse_it_index.history.map(h => h.date),
@@ -167,13 +168,13 @@ export default function MarketLayer({ market }) {
         </CardBody>
       </Card>
 
-      {/* US Layoffs */}
+      {/* Global tech layoffs */}
       <Card>
-        <CardHeader title="US Tech Layoffs" source={`Layoffs.fyi · manual · ${formatDate(us_layoffs.last_updated)}`} />
+        <CardHeader title="Global Tech Layoffs" source={`Layoffs.fyi · manual · ${formatDate(us_layoffs.last_updated)}`} />
         <CardBody>
           <IndRow
             name="YTD 2026 Layoffs"
-            meta="Global tech — leads BLR by ~2–3 qtrs"
+            meta={`Worldwide, to ${formatDate(us_layoffs.last_updated)}`}
             value={`${(us_layoffs.ytd_2026 / 1000).toFixed(0)}K+`}
             change={`▼ ${us_layoffs.ytd_2026_companies} companies`}
             changeDir="bad"
@@ -182,12 +183,12 @@ export default function MarketLayer({ market }) {
             name="Full Year 2025"
             meta="Historical comparison"
             value={`${(us_layoffs.full_year_2025 / 1000).toFixed(0)}K`}
-            change="▼ YoY rate accelerating"
-            changeDir="bad"
+            change={`2026 so far: ${formatChange(layoffChange)}`}
+            changeDir={layoffChange > 0 ? 'bad' : 'good'}
           />
           <IndRow
             name="AI-attributed cause"
-            meta="% citing automation / restructure"
+            meta="% tied to AI by the company or press"
             value={`~${us_layoffs.ai_attributed_pct}%`}
             change="▼ Rising share"
             changeDir="bad"
