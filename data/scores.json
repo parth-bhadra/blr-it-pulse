@@ -40,14 +40,6 @@
       "source": "Layoffs.fyi"
     },
     {
-      "id": "naukri_qa_drop",
-      "text": "Naukri: Manual QA job postings down 28% YoY in Bangalore",
-      "date": "2026-03-01",
-      "category": "hiring",
-      "signal": "bearish",
-      "source": "Community — Naukri analysis"
-    },
-    {
       "id": "copilot_adoption",
       "text": "GitHub Copilot adoption up 3x among Indian IT majors — productivity per dev rising",
       "date": "2026-02-20",

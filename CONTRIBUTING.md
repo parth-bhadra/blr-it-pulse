@@ -25,7 +25,7 @@ First off — thank you. This dashboard only works if the community keeps the da
 | What you're updating | File |
 |---|---|
 | Nifty IT index, stock prices, global layoffs | `data/market.json` |
-| Naukri/LinkedIn job posting volumes, campus hiring | `data/hiring.json` |
+| Campus hiring (job ads update automatically) | `data/hiring.json` |
 | Staff numbers and attrition at IT firms | `data/public-data.json` |
 | Office real estate, vehicle registrations, F&B, upskilling | `data/blr-ground.json` |
 | College placement rates, salary data | `data/education.json` |
@@ -86,10 +86,11 @@ Valid signals: `bearish`, `warning`, `neutral`, `healthy`, `growing`
 
 ## Data quality standards
 
+- **Use publicly available data only.** Don't copy or count listings from sites whose terms forbid it, such as Naukri or LinkedIn. Published reports, company filings and government data are good sources.
 - **Always cite a source.** URLs are best. "Community observation" is acceptable with a description of methodology.
 - **Be conservative.** If you're unsure, note it in the PR description. Overstating risk is as harmful as understating it.
 - **Use the correct date.** Set `last_updated` to the date the data was *observed*, not the date of your PR.
-- **No invented data.** If a data point is an estimate, mark it with a note: `"note": "Estimated from sample of 50 Naukri searches"`.
+- **No invented data.** If a data point is an estimate, mark it with a note: `"note": "Estimated from the ranges in three company filings"`.
 - **Percentage changes** should be YoY (year-over-year) unless otherwise specified.
 
 ---
@@ -114,7 +115,7 @@ node scripts/validate-data.js
 
 ## What makes a good data contributor
 
-The most valuable contributors track **one or two indicators consistently** over months — not one-off updates. If you're willing to own a specific indicator (e.g. you check Naukri BLR job postings every month), open an issue saying so and we'll add you to the `MAINTAINERS.md`.
+The most valuable contributors track **one or two indicators consistently** over months — not one-off updates. If you're willing to own a specific indicator (e.g. you update IT staff numbers after each quarter's results), open an issue saying so and we'll add you to the `MAINTAINERS.md`.
 
 ---
 

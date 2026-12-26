@@ -22,7 +22,7 @@ import hiringData from '../data/hiring.json'
 import blrData from '../data/blr-ground.json'
 import educationData from '../data/education.json'
 
-const score = calculateScore({ scores: scoresData, market: marketData, hiring: hiringData, blr: blrData })
+const score = calculateScore({ scores: scoresData, market: marketData, hiring: hiringData, blr: blrData, publicData })
 const latestDate = score.layers.flatMap(layer => layer.indicators.map(i => i.date)).sort().at(-1)
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
         <SectionLabel updated={marketData._meta.last_updated}>Layer 1 — Market signals (auto-updated weekly)</SectionLabel>
         <MarketLayer market={marketData} />
 
-        <SectionLabel updated={hiringData._meta.last_updated}>Layer 2 — Hiring signals (community tracked · monthly)</SectionLabel>
+        <SectionLabel>Layer 2 — Hiring signals</SectionLabel>
         <HiringLayer hiring={hiringData} />
 
         <SectionLabel>Layer 3 — Bangalore ground truth (community tracked · quarterly)</SectionLabel>

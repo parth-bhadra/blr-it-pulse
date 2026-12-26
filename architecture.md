@@ -40,7 +40,7 @@ blr-it-pulse/
 │
 ├── data/                    # Tracked indicator data
 │   ├── market.json         # Nifty IT index, IT stocks, global layoffs
-│   ├── hiring.json         # Job postings, campus hiring
+│   ├── hiring.json         # Job ads, campus hiring
 │   ├── blr-ground.json     # Real estate, consumer economy
 │   ├── education.json      # Placements, role risk matrix
 │   └── scores.json         # Score weights + signal feed
@@ -79,7 +79,7 @@ blr-it-pulse/
 | Layer | Source File | Update Frequency | Update Method |
 |-------|-------------|------------------|---------------|
 | **Market signals** | `market.json` | Weekly (auto) | Yahoo Finance API |
-| **Hiring signals** | `hiring.json` | Monthly, plus weekly raw counts (auto) | Adzuna API |
+| **Hiring signals** | `hiring.json` | Job ads weekly (auto), campus hiring by hand | Adzuna API, company reports |
 | **BLR ground truth** | `blr-ground.json` | Quarterly | Community PR |
 | **Education & placement** | `education.json` | Bi-annual | Community PR |
 
@@ -171,9 +171,8 @@ Source: **Adzuna API** - Free job aggregation API. Its terms require a credit wh
 If Adzuna is unavailable, that week has no count and the run shows a warning.
 
 Raw counts are saved in `snapshots[].job_counts` with their source and search term.
-The year-over-year figures on the dashboard change only when there is a count from
-about a year earlier for the same source and term. Until then, the figures
-maintained by hand stay in place. Counts below 20 are ignored as failed searches.
+The dashboard shows the latest counts. A year-over-year change appears only when there is
+a count from about a year earlier for the same source and term. Counts below 20 are ignored as failed searches.
 
 Job categories tracked:
 - Manual QA / Testing

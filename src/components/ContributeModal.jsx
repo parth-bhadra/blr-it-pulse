@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 const CATEGORIES = [
-  'Hiring — Job posting volumes (Naukri / LinkedIn)',
+  'Hiring — Staff numbers at IT firms',
   'Hiring — Campus placement data',
   'Market — BSE / NSE stock data',
   'Market — US tech layoffs',
@@ -95,7 +95,7 @@ export default function ContributeModal({ onClose }) {
                 style={inputStyle}
                 value={indicator}
                 onChange={e => setIndicator(e.target.value)}
-                placeholder="e.g. Manual QA posting count on Naukri BLR"
+                placeholder="e.g. Infosys total employees"
               />
             </FormRow>
 

@@ -58,7 +58,9 @@ function validateHiring(data, file) {
     const ctx = `job_postings[${i}]`
     if (!jp.id) error(file, `${ctx} missing id`)
     if (!jp.label) error(file, `${ctx} missing label`)
-    if (typeof jp.yoy_change_pct !== 'number') error(file, `${ctx}.yoy_change_pct must be number`)
+    if (typeof jp.current_postings !== 'number') error(file, `${ctx}.current_postings must be number`)
+    if ('yoy_change_pct' in jp && typeof jp.yoy_change_pct !== 'number') error(file, `${ctx}.yoy_change_pct must be number`)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(jp.date)) error(file, `${ctx}.date must be YYYY-MM-DD`)
   })
 
   const companies = data.campus_hiring?.companies
@@ -198,6 +200,7 @@ if (errors === 0) {
       market: load('market.json'),
       hiring: load('hiring.json'),
       blr: load('blr-ground.json'),
+      publicData: load('public-data.json'),
     })
     if (Number.isFinite(composite)) console.log(`  Risk score: ${composite} (${label})`)
     else error('score', 'A value needed for the risk score is missing')

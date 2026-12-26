@@ -26,9 +26,8 @@ The dashboard is organized into 4 signal layers, each updated at different caden
 - Global tech layoff volumes via Layoffs.fyi — historically precedes Bangalore impact by 2–3 quarters
 - Utilisation rates from quarterly earnings commentary
 
-### Layer 2 — Hiring signals (monthly, community)
-- Job posting volumes by role category on Naukri and LinkedIn: Manual QA, L1/L2 Support, Fresher IT, AI/ML, Cloud/Security
-- "AI tools required" as % of all tech JDs — a structural shift indicator
+### Layer 2 — Hiring signals (job ads weekly, auto)
+- Job ads by role category on Adzuna: Manual QA, L1/L2 Support, Fresher IT, AI/ML, Cloud/Security
 - Campus hiring numbers from Big 4 IT companies
 
 ### Public IT jobs data (official and open sources)
@@ -56,7 +55,7 @@ Calculated from the data files by [`src/score.js`](src/score.js), so it changes 
 
 | Part | Weight | Indicators |
 |---|---|---|
-| Hiring | 35 | Job postings, campus hiring at the Big 4 |
+| Hiring | 35 | Staff at the four big IT firms, campus hiring at the same firms |
 | Market | 30 | Nifty IT index, global tech layoffs |
 | Bangalore ground | 20 | Office vacancy, office absorption, vehicle registrations |
 
@@ -222,7 +221,7 @@ The goal is not to spread fear. It's to replace anxiety with information.
 
 ## Data credits
 
-The weekly job counts marked `adzuna` in `data/hiring.json` are from [The Adzuna API](https://www.adzuna.in). The job figures currently shown on the dashboard were entered by hand and are not from Adzuna.
+The weekly job counts marked `adzuna` in `data/hiring.json` are from [The Adzuna API](https://www.adzuna.in).
 
 ---
 
