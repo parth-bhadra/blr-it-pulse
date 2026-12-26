@@ -23,7 +23,7 @@ The dashboard is organized into 4 signal layers, each updated at different caden
 
 ### Layer 1 — Market signals (weekly, auto)
 - Nifty IT Index and major IT stocks (TCS, Infosys, Wipro, HCL)
-- US tech layoff volumes via Layoffs.fyi — historically precedes Bangalore impact by 2–3 quarters
+- Global tech layoff volumes via Layoffs.fyi — historically precedes Bangalore impact by 2–3 quarters
 - Utilisation rates from quarterly earnings commentary
 
 ### Layer 2 — Hiring signals (monthly, community)
@@ -52,7 +52,17 @@ These figures are not part of the risk score.
 
 ## Composite risk score
 
-A weighted aggregate of all 14 tracked indicators, scored 0–100:
+Calculated from the data files by [`src/score.js`](src/score.js), so it changes whenever the data does. It has three parts:
+
+| Part | Weight | Indicators |
+|---|---|---|
+| Hiring | 35 | Job postings, campus hiring at the Big 4 |
+| Market | 30 | Nifty IT index, global tech layoffs |
+| Bangalore ground | 20 | Office vacancy, office absorption, vehicle registrations |
+
+**The rule:** each indicator is a year-over-year change. No change scores 50. A change of 50% or more for the worse scores 100, and 50% or more for the better scores 0, with a straight line in between. A part is the average of its indicators, and the score is the weighted average of the parts. Layoffs for a year in progress are scaled up to a full year first.
+
+The scale and weights are judgement calls, not a forecast. The dashboard shows each indicator's change and the date of its data.
 
 | Score | Label | Meaning |
 |---|---|---|
@@ -61,8 +71,6 @@ A weighted aggregate of all 14 tracked indicators, scored 0–100:
 | 56–70 | ELEVATED | Clear signals of structural change, act proactively |
 | 71–85 | HIGH | Significant displacement underway |
 | 86–100 | CRITICAL | Acute disruption across multiple signals |
-
-Current score: **65 / 100 — ELEVATED** *(March 2026)*
 
 ---
 
@@ -111,7 +119,7 @@ docker build -t blr-it-pulse-data .
 # Fetch all data
 docker run --rm -v "$(pwd)/data:/app/data" blr-it-pulse-data
 
-# With Adzuna API keys (for better job data)
+# With Adzuna API keys (needed for job counts)
 docker run --rm \
   -v "$(pwd)/data:/app/data" \
   -e ADZUNA_APP_ID=xxx \
@@ -128,7 +136,7 @@ Get free Adzuna API keys at [developer.adzuna.com](https://developer.adzuna.com)
 ```
 blr-it-pulse/
 ├── data/                    # ← All tracked indicator data (community-maintained)
-│   ├── market.json          # Nifty IT index, stocks, US layoffs
+│   ├── market.json          # Nifty IT index, stocks, global layoffs
 │   ├── hiring.json          # Job postings, campus hiring
 │   ├── blr-ground.json      # Real estate, consumer economy
 │   ├── education.json       # College placements, role risk matrix
@@ -149,6 +157,7 @@ blr-it-pulse/
 │   │   ├── Footer.jsx
 │   │   └── ui.jsx           # Shared primitives
 │   ├── App.jsx
+│   ├── score.js             # Risk score calculation
 │   ├── main.jsx
 │   └── index.css
 │
@@ -157,7 +166,7 @@ blr-it-pulse/
 │   ├── fetch-all-data.py     # Master script (runs all fetchers)
 │   ├── fetch-public-data.py  # Labour survey & US software job ads
 │   ├── fetch-market-data.py  # Nifty IT Index & stock prices
-│   └── fetch-hiring-data.py  # Job counts (Adzuna API / Naukri)
+│   └── fetch-hiring-data.py  # Job counts (Adzuna API)
 │
 ├── .github/
 │   ├── workflows/
@@ -169,7 +178,7 @@ blr-it-pulse/
 │
 ├── Dockerfile               # Data fetcher container
 ├── .dockerignore
-├── requirements.txt         # Python dependencies (yfinance, playwright)
+├── requirements.txt         # Python dependencies (yfinance, requests)
 ├── CONTRIBUTING.md
 └── README.md
 ```
@@ -208,6 +217,12 @@ The goal is not to spread fear. It's to replace anxiety with information.
 - [ ] Email/WhatsApp digest for weekly summary
 - [ ] Individual role risk calculator
 - [ ] Expand to Chennai, Hyderabad, Pune (sister dashboards)
+
+---
+
+## Data credits
+
+The weekly job counts marked `adzuna` in `data/hiring.json` are from [The Adzuna API](https://www.adzuna.in). The job figures currently shown on the dashboard were entered by hand and are not from Adzuna.
 
 ---
 

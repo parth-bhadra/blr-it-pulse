@@ -13,6 +13,8 @@ import ContributeModal from './components/ContributeModal.jsx'
 
 import { formatDate } from './dates.js'
 
+import { calculateScore } from './score.js'
+
 import scoresData from '../data/scores.json'
 import marketData from '../data/market.json'
 import publicData from '../data/public-data.json'
@@ -20,16 +22,19 @@ import hiringData from '../data/hiring.json'
 import blrData from '../data/blr-ground.json'
 import educationData from '../data/education.json'
 
+const score = calculateScore({ scores: scoresData, market: marketData, hiring: hiringData, blr: blrData })
+const latestDate = score.layers.flatMap(layer => layer.indicators.map(i => i.date)).sort().at(-1)
+
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Header lastUpdated={scoresData._meta.last_updated} />
+      <Header lastUpdated={latestDate} />
 
       <main style={{ flex: 1, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
 
-        <RiskMeter score={scoresData.score} />
+        <RiskMeter score={score} description={scoresData.score.description} />
 
         <SectionLabel updated={marketData._meta.last_updated}>Layer 1 — Market signals (auto-updated weekly)</SectionLabel>
         <MarketLayer market={marketData} />
@@ -37,7 +42,7 @@ export default function App() {
         <SectionLabel updated={hiringData._meta.last_updated}>Layer 2 — Hiring signals (community tracked · monthly)</SectionLabel>
         <HiringLayer hiring={hiringData} />
 
-        <SectionLabel updated={blrData._meta.last_updated}>Layer 3 — Bangalore ground truth (community tracked · quarterly)</SectionLabel>
+        <SectionLabel>Layer 3 — Bangalore ground truth (community tracked · quarterly)</SectionLabel>
         <BLRGroundLayer blr={blrData} />
 
         <SectionLabel updated={educationData._meta.last_updated}>Layer 4 — Education &amp; placement signals (bi-annual)</SectionLabel>
@@ -70,7 +75,7 @@ function SectionLabel({ children, updated }) {
       letterSpacing: '0.12em',
       marginBottom: '-12px',
     }}>
-      {children} · data as of {formatDate(updated)}
+      {children}{updated && ` · data as of ${formatDate(updated)}`}
     </div>
   )
 }

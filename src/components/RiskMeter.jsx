@@ -1,4 +1,5 @@
 import { MiniBar } from './ui.jsx'
+import { formatDate } from '../dates.js'
 
 const CIRCUMFERENCE = 2 * Math.PI * 48
 
@@ -16,8 +17,10 @@ function layerColor(score) {
   return 'var(--green)'
 }
 
-export default function RiskMeter({ score }) {
-  const { composite, label, description, layers } = score
+const formatChange = change => `${change > 0 ? '+' : ''}${change.toFixed(0)}%`
+
+export default function RiskMeter({ score, description }) {
+  const { composite, label, layers } = score
   const color = scoreColor(composite)
   const dashoffset = CIRCUMFERENCE * (1 - composite / 100)
 
@@ -64,16 +67,21 @@ export default function RiskMeter({ score }) {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {Object.entries(layers).map(([key, layer]) => (
-            <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div className="risk-meter-layer-label">
-                {key.replace('_', ' ')}
+          {layers.map(({ key, score: layerScore, indicators }) => (
+            <div key={key}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div className="risk-meter-layer-label">
+                  {key.replace('_', ' ')}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <MiniBar value={layerScore} max={100} color={layerColor(layerScore)} />
+                </div>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: '11px', color: layerColor(layerScore), width: '30px', textAlign: 'right' }}>
+                  {Math.round(layerScore)}
+                </div>
               </div>
-              <div style={{ flex: 1 }}>
-                <MiniBar value={layer.score} max={100} color={layerColor(layer.score)} />
-              </div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: '11px', color: layerColor(layer.score), width: '30px', textAlign: 'right' }}>
-                {layer.score}
+              <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '3px', lineHeight: 1.5 }}>
+                {indicators.map(i => `${i.label} ${formatChange(i.change)} (${formatDate(i.date)})`).join(' · ')}
               </div>
             </div>
           ))}

@@ -48,18 +48,19 @@ def create_snapshot(data):
 
 
 def get_index(symbol):
-    """Latest close, and the last close of each of the past 6 months."""
-    closes = yf.Ticker(symbol).history(period="6mo")["Close"].dropna()
+    """Latest close, the close a year ago, and the last close of each of the past 6 months."""
+    closes = yf.Ticker(symbol).history(period="1y")["Close"].dropna()
 
     if closes.empty:
-        return None, None
+        return None, None, None
 
     by_month = {}
     for date, close in closes.items():
         by_month[date.strftime("%Y-%m-01")] = round(close)
 
     history = [{"date": month, "value": value} for month, value in sorted(by_month.items())]
-    return round(closes.iloc[-1]), history[-6:]
+    year_ago = {"date": closes.index[0].strftime("%Y-%m-%d"), "value": round(closes.iloc[0])}
+    return round(closes.iloc[-1]), year_ago, history[-6:]
 
 
 def get_stock_data(tickers_info):
@@ -112,11 +113,12 @@ def main():
     
     for key, symbol in [("bse_it_index", "^CNXIT"), ("nifty_50", "^NSEI")]:
         label = data[key]["label"]
-        current, history = get_index(symbol)
+        current, year_ago, history = get_index(symbol)
         if current is None:
             print(f"Error: could not fetch {label}, market.json left unchanged")
             sys.exit(1)
         data[key]["current"] = current
+        data[key]["year_ago"] = year_ago
         data[key]["history"] = history
         data[key]["signal"] = calculate_signal([h["value"] for h in history])
         change = (current - history[0]["value"]) / history[0]["value"] * 100

@@ -38,7 +38,7 @@ jobs:
             Auto-fetched latest data:
             - US software job ads (Indeed) & labour survey (MoSPI)
             - Nifty IT Index & stock prices
-            - Job posting counts (Adzuna API / Naukri)
+            - Job posting counts from [The Adzuna API](https://www.adzuna.in)
             
             ⚠️ **Note**: Please review hiring data before merging.
           branch: auto/data-update
