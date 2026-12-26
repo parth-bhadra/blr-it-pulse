@@ -31,11 +31,12 @@ ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
 ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
 
 # Adzuna only returns ads that match every word, so keep its terms short.
-# Changing a term restarts the year-over-year comparison for that category.
+# adzuna_category limits a broad term to one of Adzuna's own job categories.
+# Changing a term or category restarts the year-over-year comparison for that category.
 SEARCH_CONFIGS = {
     "manual_qa": {"adzuna": "manual testing", "naukri": "manual testing jobs bangalore"},
     "l1_l2_support": {"adzuna": "helpdesk", "naukri": "it support helpdesk jobs bangalore"},
-    "fresher_it": {"adzuna": "software fresher", "naukri": "software engineer fresher jobs bangalore"},
+    "fresher_it": {"adzuna": "fresher", "adzuna_category": "it-jobs", "naukri": "software engineer fresher jobs bangalore"},
     "data_engineering": {"adzuna": "data engineer", "naukri": "data engineer jobs bangalore"},
     "ai_ml": {"adzuna": "machine learning", "naukri": "machine learning engineer jobs bangalore"},
     "cloud_security": {"adzuna": "cloud security", "naukri": "cloud security engineer jobs bangalore"},
@@ -81,7 +82,7 @@ def find_year_ago_count(data, job_id, latest, today):
     return best[1] if best else None
 
 
-def fetch_adzuna_count(search_term, location="Bangalore"):
+def fetch_adzuna_count(search_term, category=None, location="Bangalore"):
     if not ADZUNA_APP_ID or not ADZUNA_APP_KEY:
         return None
 
@@ -94,6 +95,8 @@ def fetch_adzuna_count(search_term, location="Bangalore"):
             "where": location,
             "results_per_page": 0,
         }
+        if category:
+            params["category"] = category
         response = requests.get(url, params=params, timeout=15)
         response.raise_for_status()
         return response.json().get("count", 0)
@@ -152,8 +155,11 @@ def fetch_job_counts():
     for job_id, config in SEARCH_CONFIGS.items():
         print(f"  Fetching: {job_id}")
 
+        category = config.get("adzuna_category")
         source, query = "adzuna", config["adzuna"]
-        count = fetch_adzuna_count(query)
+        count = fetch_adzuna_count(query, category)
+        if category:
+            query = f"{query} [{category}]"
 
         if count is None:
             print("    Adzuna unavailable, trying Naukri fallback...")
