@@ -2,7 +2,12 @@
   "_meta": {
     "description": "Hiring signal data: job posting volumes, role demand trends, campus hiring",
     "update_frequency": "Monthly — community contributed",
-    "sources": ["Naukri.com", "LinkedIn", "Company press releases", "Alumni networks"],
+    "sources": [
+      "Naukri.com",
+      "LinkedIn",
+      "Company press releases",
+      "Alumni networks"
+    ],
     "last_updated": "2026-03-18",
     "updated_by": "maintainer",
     "how_to_update": "Track naukri.com/jobs/bangalore?category=it monthly. Count postings for each role category, update yoy_change_pct."
@@ -16,7 +21,14 @@
       "signal": "critical",
       "current_monthly_postings": 1240,
       "prev_year_monthly_postings": 1720,
-      "trend": [-5, -8, -12, -15, -21, -28],
+      "trend": [
+        -5,
+        -8,
+        -12,
+        -15,
+        -21,
+        -28
+      ],
       "note": "Automated testing tools and AI-driven QA platforms directly replacing this category"
     },
     {
@@ -27,7 +39,14 @@
       "signal": "critical",
       "current_monthly_postings": 2100,
       "prev_year_monthly_postings": 2590,
-      "trend": [-3, -6, -9, -12, -15, -19],
+      "trend": [
+        -3,
+        -6,
+        -9,
+        -12,
+        -15,
+        -19
+      ],
       "note": "Large BPO clients deploying LLM-based Tier-1 support. Tier-2 next."
     },
     {
@@ -38,7 +57,14 @@
       "signal": "high",
       "current_monthly_postings": 4800,
       "prev_year_monthly_postings": 5650,
-      "trend": [-2, -4, -7, -9, -12, -15],
+      "trend": [
+        -2,
+        -4,
+        -7,
+        -9,
+        -12,
+        -15
+      ],
       "note": "Biggest volume drop is in entry-level roles. Senior roles relatively stable."
     },
     {
@@ -49,7 +75,14 @@
       "signal": "moderate",
       "current_monthly_postings": 1890,
       "prev_year_monthly_postings": 1750,
-      "trend": [2, 3, 4, 5, 6, 8],
+      "trend": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
       "note": "Demand growing but tooling is shifting. dbt, Spark, LLM-powered pipelines."
     },
     {
@@ -60,7 +93,14 @@
       "signal": "growing",
       "current_monthly_postings": 2200,
       "prev_year_monthly_postings": 1560,
-      "trend": [8, 14, 20, 27, 34, 41],
+      "trend": [
+        8,
+        14,
+        20,
+        27,
+        34,
+        41
+      ],
       "note": "Fastest growing category in BLR. Still requires significant upskilling."
     },
     {
@@ -71,7 +111,14 @@
       "signal": "growing",
       "current_monthly_postings": 3100,
       "prev_year_monthly_postings": 2540,
-      "trend": [4, 7, 11, 15, 18, 22],
+      "trend": [
+        4,
+        7,
+        11,
+        15,
+        18,
+        22
+      ],
       "note": "Strong demand. Cloud migration and security complexity is AI-resistant."
     }
   ],
@@ -120,5 +167,37 @@
     "total_big4_fy26": 87000,
     "total_big4_fy24": 129000,
     "decline_pct": 32.6
-  }
+  },
+  "snapshots": [
+    {
+      "date": "2026-12-26",
+      "job_counts": {
+        "manual_qa": {
+          "count": 552,
+          "source": "adzuna",
+          "query": "manual testing"
+        },
+        "l1_l2_support": {
+          "count": 77,
+          "source": "adzuna",
+          "query": "helpdesk"
+        },
+        "data_engineering": {
+          "count": 3333,
+          "source": "adzuna",
+          "query": "data engineer"
+        },
+        "ai_ml": {
+          "count": 2465,
+          "source": "adzuna",
+          "query": "machine learning"
+        },
+        "cloud_security": {
+          "count": 1827,
+          "source": "adzuna",
+          "query": "cloud security"
+        }
+      }
+    }
+  ]
 }
