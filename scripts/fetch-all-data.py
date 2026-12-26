@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).parent
-FETCHERS = ["fetch-market-data.py", "fetch-hiring-data.py"]
+FETCHERS = ["fetch-market-data.py", "fetch-hiring-data.py", "fetch-public-data.py"]
 
 failed = [
     name for name in FETCHERS

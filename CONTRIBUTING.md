@@ -26,6 +26,7 @@ First off — thank you. This dashboard only works if the community keeps the da
 |---|---|
 | Nifty IT index, stock prices, US layoffs | `data/market.json` |
 | Naukri/LinkedIn job posting volumes, campus hiring | `data/hiring.json` |
+| Staff numbers and attrition at IT firms | `data/public-data.json` |
 | Office real estate, vehicle registrations, F&B, upskilling | `data/blr-ground.json` |
 | College placement rates, salary data | `data/education.json` |
 | Composite risk score, signal feed headlines | `data/scores.json` |

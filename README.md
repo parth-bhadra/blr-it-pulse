@@ -31,6 +31,13 @@ The dashboard is organized into 4 signal layers, each updated at different caden
 - "AI tools required" as % of all tech JDs — a structural shift indicator
 - Campus hiring numbers from Big 4 IT companies
 
+### Public IT jobs data (official and open sources)
+- Staff numbers and attrition at TCS and Infosys, from their quarterly fact sheets (by hand: their sites block automated downloads)
+- IT and communications' share of urban workers in Karnataka and India, from the government's [Periodic Labour Force Survey](https://esankhyiki.mospi.gov.in) (yearly, auto)
+- US software job ads from [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (weekly, auto)
+
+These figures are not part of the risk score.
+
 ### Layer 3 — BLR ground truth (quarterly, community)
 - Grade A office absorption and vacancy rates (Whitefield, ORR, Electronic City, Hebbal)
 - Consumer economy proxies: vehicle registrations, residential demand, F&B index
@@ -125,6 +132,7 @@ blr-it-pulse/
 │   ├── hiring.json          # Job postings, campus hiring
 │   ├── blr-ground.json      # Real estate, consumer economy
 │   ├── education.json       # College placements, role risk matrix
+│   ├── public-data.json     # IT staff numbers, labour survey, US software job ads
 │   └── scores.json          # Composite score + signal feed
 │
 ├── src/
@@ -147,6 +155,7 @@ blr-it-pulse/
 ├── scripts/
 │   ├── validate-data.js     # JSON schema validator (run in CI)
 │   ├── fetch-all-data.py     # Master script (runs all fetchers)
+│   ├── fetch-public-data.py  # Labour survey & US software job ads
 │   ├── fetch-market-data.py  # Nifty IT Index & stock prices
 │   └── fetch-hiring-data.py  # Job counts (Adzuna API / Naukri)
 │
