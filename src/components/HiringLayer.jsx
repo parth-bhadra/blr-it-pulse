@@ -1,4 +1,5 @@
 import { Card, CardHeader, CardBody, IndRow, TwoColGrid, RiskTag } from './ui.jsx'
+import { formatDate } from '../dates.js'
 import { Bar } from 'react-chartjs-2'
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Tooltip } from 'chart.js'
 
@@ -12,16 +13,9 @@ const chartOpts = {
   animation: { duration: 1200 },
 }
 
-function signalToDir(signal) {
-  if (['critical', 'bearish', 'declining'].includes(signal)) return 'bad'
-  if (['growing', 'healthy'].includes(signal)) return 'good'
-  return 'neutral'
-}
-
 export default function HiringLayer({ hiring }) {
-  const { job_postings, jd_signals, campus_hiring } = hiring
-  // Set by the fetch script once it publishes a figure; hand-entered figures have no source.
-  const adzunaJobs = job_postings.filter(jp => jp.source === 'adzuna')
+  const { job_postings, campus_hiring } = hiring
+  const { attribution } = hiring._meta
 
   const campusData = {
     labels: ['FY22', 'FY23', 'FY24', 'FY25', 'FY26e'],
@@ -37,43 +31,33 @@ export default function HiringLayer({ hiring }) {
 
   return (
     <TwoColGrid>
-      {/* Job Postings */}
+      {/* Job ads */}
       <Card>
-        <CardHeader title="Job Posting Volumes · BLR" source="Naukri / LinkedIn · manual" />
+        <CardHeader title="IT Job Ads · BLR" source="Adzuna · weekly" />
         <CardBody>
-          {job_postings.map(jp => (
-            <IndRow
-              key={jp.id}
-              name={jp.label}
-              meta={jp.description}
-              value={jp.yoy_change_pct > 0 ? `↑ ${jp.yoy_change_pct}%` : `↓ ${Math.abs(jp.yoy_change_pct)}%`}
-              change={jp.yoy_change_pct > 0 ? '▲ YoY' : '▼ YoY'}
-              changeDir={signalToDir(jp.signal)}
-            />
-          ))}
-          {adzunaJobs.length > 0 && (
-            <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '10px' }}>
-              {adzunaJobs.map(jp => jp.label).join(', ')}: data from{' '}
-              <a href={hiring._meta.attribution.url} target="_blank" rel="noopener noreferrer">The Adzuna API</a>
-            </div>
-          )}
-          <div style={{ marginTop: '12px', padding: '8px 10px', background: 'var(--bg3)', borderRadius: '4px' }}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)' }}>
-              "AI tools required" in JDs
-            </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: '15px', color: 'var(--yellow)', fontWeight: 600, marginTop: '2px' }}>
-              {jd_signals.ai_tools_required_pct}% of all tech JDs
-            </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '2px' }}>
-              Up from {jd_signals.ai_tools_required_prev_year_pct}% last year — ~4x increase
-            </div>
+          {job_postings.map(jp => {
+            const change = jp.yoy_change_pct
+            return (
+              <IndRow
+                key={jp.id}
+                name={jp.label}
+                meta={`Search: ${jp.query} · ${formatDate(jp.date)}`}
+                value={jp.current_postings.toLocaleString('en-IN')}
+                change={change === undefined ? 'open ads' : `${change < 0 ? '▼' : '▲'} ${Math.abs(change)}% YoY`}
+                changeDir={change === undefined ? 'neutral' : change < 0 ? 'bad' : 'good'}
+              />
+            )
+          })}
+          <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+            Ads on Adzuna only, not all openings. A yearly change appears once there is a year of counts. Source:{' '}
+            <a href={attribution.url} target="_blank" rel="noopener noreferrer">The Adzuna API</a>
           </div>
         </CardBody>
       </Card>
 
       {/* Campus Hiring */}
       <Card>
-        <CardHeader title="Campus Hiring · Big 4 IT" source="Company reports · quarterly" />
+        <CardHeader title="Campus Hiring · Big 4 IT" source={`Company reports · manual · ${formatDate(campus_hiring.last_updated)}`} />
         <CardBody>
           {campus_hiring.companies.map(co => (
             <IndRow

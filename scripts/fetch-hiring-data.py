@@ -10,9 +10,9 @@ Environment variables:
   ADZUNA_APP_ID - Your Adzuna App ID (https://developer.adzuna.com)
   ADZUNA_APP_KEY - Your Adzuna App Key
 
-Each run stores the raw counts in snapshots[]. A year-over-year change is only
-published once there is a count from about a year earlier for the same source
-and search term; until then the maintained values are left alone.
+Each run publishes the latest counts and stores them in snapshots[]. A
+year-over-year change is only published once there is a count from about a year
+earlier for the same source and search term.
 """
 
 import json
@@ -110,18 +110,6 @@ def fetch_adzuna_count(search_term, category=None, location="Bangalore"):
         return None
 
 
-def calculate_signal(yoy_pct):
-    if yoy_pct <= -20:
-        return "critical"
-    elif yoy_pct <= -10:
-        return "high"
-    elif yoy_pct <= -5:
-        return "warning"
-    elif yoy_pct <= 5:
-        return "neutral"
-    return "growing"
-
-
 def fetch_job_counts():
     counts = {}
 
@@ -160,34 +148,28 @@ def main():
         print("::warning::No job counts this week, hiring.json left unchanged")
         return
 
-    published = False
     for job in data["job_postings"]:
         latest = counts.get(job["id"])
         if latest is None:
             continue
 
+        job["current_postings"] = latest["count"]
+        job["date"] = today
+        job["source"] = latest["source"]
+        job["query"] = latest["query"]
+
         previous = find_year_ago_count(data, job["id"], latest, today)
         if previous is None:
+            job.pop("yoy_change_pct", None)
             print(f"  {job['id']}: {latest['count']} jobs (no year-ago count yet)")
-            continue
-
-        yoy_change = round((latest["count"] - previous) / previous * 100, 1)
-        job["source"] = latest["source"]
-        job["current_monthly_postings"] = latest["count"]
-        job["prev_year_monthly_postings"] = previous
-        job["yoy_change_pct"] = yoy_change
-        job["signal"] = calculate_signal(yoy_change)
-        job["trend"] = (job["trend"] + [yoy_change])[-6:]
-        published = True
-        print(f"  {job['id']}: {latest['count']} jobs (YoY: {yoy_change:+.1f}%)")
+        else:
+            job["yoy_change_pct"] = round((latest["count"] - previous) / previous * 100, 1)
+            print(f"  {job['id']}: {latest['count']} jobs (YoY: {job['yoy_change_pct']:+.1f}%)")
 
     add_snapshot(data, counts, today)
     data["_meta"]["attribution"] = ADZUNA_ATTRIBUTION
-
-    # last_updated dates the values shown on the dashboard, not the raw counts.
-    if published:
-        data["_meta"]["last_updated"] = today
-        data["_meta"]["updated_by"] = "auto-fetcher"
+    data["_meta"]["last_updated"] = today
+    data["_meta"]["updated_by"] = "auto-fetcher"
 
     save_json(HIRING_FILE, data)
     print("Done!")

@@ -23,18 +23,19 @@ function annualise(count, asOf) {
   return (count * (end - start)) / (date.getTime() + DAY_MS - start)
 }
 
-function indicatorsByLayer({ market, hiring, blr }) {
+function indicatorsByLayer({ market, hiring, blr, publicData }) {
   const { bse_it_index: index, us_layoffs: layoffs } = market
-  const { job_postings: jobs, campus_hiring: campus } = hiring
+  const { campus_hiring: campus } = hiring
+  const { companies: employers } = publicData.it_staff
   const { commercial_realestate: office, consumer_economy: consumer } = blr
 
   return {
     hiring: [
       {
-        label: 'Job postings',
-        change: pctChange(sum(jobs, 'current_monthly_postings'), sum(jobs, 'prev_year_monthly_postings')),
+        label: 'Big IT staff',
+        change: pctChange(sum(employers, 'headcount'), sum(employers, 'year_ago_headcount')),
         worseWhen: 'down',
-        date: hiring._meta.last_updated,
+        date: employers.map(co => co.quarter_end).sort()[0],
       },
       {
         label: 'Campus hiring',
@@ -80,9 +81,9 @@ function indicatorsByLayer({ market, hiring, blr }) {
   }
 }
 
-export function calculateScore({ scores, market, hiring, blr }) {
+export function calculateScore({ scores, market, hiring, blr, publicData }) {
   const { weights, thresholds } = scores.score
-  const indicators = indicatorsByLayer({ market, hiring, blr })
+  const indicators = indicatorsByLayer({ market, hiring, blr, publicData })
 
   const layers = Object.entries(weights).map(([key, weight]) => {
     const items = indicators[key].map(item => ({ ...item, score: indicatorScore(item) }))

@@ -13,7 +13,7 @@ body:
     attributes:
       label: Indicator category
       options:
-        - "Hiring — Job posting volumes (Naukri / LinkedIn)"
+        - "Hiring — Staff numbers at IT firms"
         - "Hiring — Campus placement data"
         - "Market — BSE / NSE stock data"
         - "Market — US tech layoffs"
@@ -29,7 +29,7 @@ body:
     id: indicator
     attributes:
       label: Specific indicator
-      placeholder: "e.g. Manual QA posting count on Naukri BLR (March 2026)"
+      placeholder: "e.g. Infosys total employees (September 2026)"
     validations:
       required: true
 
@@ -37,7 +37,7 @@ body:
     id: value
     attributes:
       label: Value observed
-      placeholder: "e.g. 1,240 postings (down from 1,720 in Feb 2026)"
+      placeholder: "e.g. 332,542 (up from 328,062 in June 2026)"
     validations:
       required: true
 
@@ -45,7 +45,7 @@ body:
     id: source
     attributes:
       label: Source / evidence
-      placeholder: "URL or description of how you got this number"
+      placeholder: "Link to a public source, such as a company filing or government data"
     validations:
       required: true
 
