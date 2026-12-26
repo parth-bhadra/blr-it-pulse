@@ -25,7 +25,7 @@ export default function PublicDataLayer({ data }) {
   return (
     <TwoColGrid>
       <Card>
-        <CardHeader title="Staff at Big IT Firms" source="Company fact sheets · quarterly" />
+        <CardHeader title="Staff at Big IT Firms" source="Company results · quarterly" />
         <CardBody>
           {it_staff.companies.map(co => {
             const quarterChange = co.headcount - co.prev_quarter_headcount
@@ -42,7 +42,7 @@ export default function PublicDataLayer({ data }) {
             )
           })}
           <Credit>
-            Worldwide staff. Source:{' '}
+            Worldwide staff. Companies define attrition slightly differently. Source:{' '}
             {it_staff.companies.map((co, i) => (
               <span key={co.name}>{i > 0 && ', '}<SourceLink href={co.source_url}>{co.name}</SourceLink></span>
             ))}

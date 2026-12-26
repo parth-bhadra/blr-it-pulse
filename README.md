@@ -32,7 +32,7 @@ The dashboard is organized into 4 signal layers, each updated at different caden
 - Campus hiring numbers from Big 4 IT companies
 
 ### Public IT jobs data (official and open sources)
-- Staff numbers and attrition at TCS and Infosys, from their quarterly fact sheets (by hand: their sites block automated downloads)
+- Staff numbers and attrition at TCS, Infosys, Wipro and HCLTech, from their quarterly results documents (by hand)
 - IT and communications' share of urban workers in Karnataka and India, from the government's [Periodic Labour Force Survey](https://esankhyiki.mospi.gov.in) (yearly, auto)
 - US software job ads from [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (weekly, auto)
 
