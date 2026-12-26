@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "description": "Public IT jobs data: US software job ads, government labour survey, staff at the big IT firms",
+    "update_frequency": "Weekly (auto) for job ads and labour survey. Quarterly by hand for staff numbers.",
+    "sources": [
+      "Indeed Hiring Lab",
+      "MoSPI Periodic Labour Force Survey",
+      "Company fact sheets"
+    ],
+    "last_updated": "2026-12-26",
+    "updated_by": "auto-fetcher",
+    "how_to_update": "Staff numbers: after each quarter's results, copy total employees and attrition from each company's fact sheet (TCS, Infosys), data sheet (Wipro) or investor release (HCLTech), move the old headcount to prev_quarter_headcount, and update source_url. The TCS and Infosys sites block automated downloads. The other two sections are overwritten by scripts/fetch-public-data.py."
+  },
+  "it_staff": {
+    "companies": [
+      {
+        "name": "TCS",
+        "quarter_end": "2026-09-30",
+        "headcount": 598056,
+        "prev_quarter_headcount": 593798,
+        "year_ago_headcount": 593314,
+        "attrition_pct": 13.3,
+        "source_url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q2/Presentations/Q2%202026-27%20Fact%20Sheet.pdf"
+      },
+      {
+        "name": "Infosys",
+        "quarter_end": "2026-09-30",
+        "headcount": 332542,
+        "prev_quarter_headcount": 328062,
+        "year_ago_headcount": 331991,
+        "attrition_pct": 12.7,
+        "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/fact-sheet.pdf"
+      },
+      {
+        "name": "Wipro",
+        "quarter_end": "2026-09-30",
+        "headcount": 236328,
+        "prev_quarter_headcount": 243044,
+        "year_ago_headcount": 235492,
+        "attrition_pct": 13.8,
+        "source_url": "https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/datasheet-q2fy27.pdf"
+      },
+      {
+        "name": "HCLTech",
+        "quarter_end": "2026-09-30",
+        "headcount": 230339,
+        "prev_quarter_headcount": 223889,
+        "year_ago_headcount": 226640,
+        "attrition_pct": 12.8,
+        "source_url": "https://nsearchives.nseindia.com/corporate/HCLTECH_12102026170757_InvestorRelease_5.pdf"
+      }
+    ]
+  },
+  "us_software_postings": {
+    "date": "2026-12-04",
+    "index": 81.95,
+    "year_ago_date": "2025-12-05",
+    "year_ago_index": 66.49,
+    "yoy_change_pct": 23.3,
+    "note": "100 = 1 February 2020, seasonally adjusted",
+    "source": "Indeed Hiring Lab",
+    "source_url": "https://github.com/hiring-lab/job_postings_tracker",
+    "licence": "CC BY 4.0"
+  },
+  "labour_survey": {
+    "history": [
+      {
+        "year": 2022,
+        "india_urban_pct": 4.3,
+        "karnataka_urban_pct": 12.3
+      },
+      {
+        "year": 2023,
+        "india_urban_pct": 4.2,
+        "karnataka_urban_pct": 13.2
+      },
+      {
+        "year": 2024,
+        "india_urban_pct": 4.1,
+        "karnataka_urban_pct": 10.4
+      },
+      {
+        "year": 2025,
+        "india_urban_pct": 3.7,
+        "karnataka_urban_pct": 10.1
+      }
+    ],
+    "note": "Information and communication as a share of all urban workers. A survey estimate, so small changes may be noise.",
+    "source": "Periodic Labour Force Survey, Ministry of Statistics (MoSPI)",
+    "source_url": "https://esankhyiki.mospi.gov.in"
+  }
+}

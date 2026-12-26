@@ -126,6 +126,30 @@ function validateScores(data, file) {
   })
 }
 
+// ── public-data.json ──────────────────────────────────────────────────────────
+function validatePublicData(data, file) {
+  console.log('  Checking public-data.json...')
+  const companies = data.it_staff?.companies
+  if (!Array.isArray(companies)) error(file, 'it_staff.companies must be an array')
+  companies?.forEach((co, i) => {
+    for (const key of ['headcount', 'prev_quarter_headcount', 'year_ago_headcount', 'attrition_pct']) {
+      if (typeof co[key] !== 'number') error(file, `it_staff.companies[${i}].${key} must be number`)
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(co.quarter_end)) error(file, `it_staff.companies[${i}].quarter_end must be YYYY-MM-DD`)
+    if (!co.source_url) error(file, `it_staff.companies[${i}] missing source_url`)
+  })
+
+  if (typeof data.us_software_postings?.yoy_change_pct !== 'number') error(file, 'us_software_postings.yoy_change_pct must be number')
+
+  const history = data.labour_survey?.history
+  if (!Array.isArray(history) || history.length < 2) { error(file, 'labour_survey.history needs at least two years'); return }
+  history.forEach((h, i) => {
+    for (const key of ['year', 'karnataka_urban_pct', 'india_urban_pct']) {
+      if (typeof h[key] !== 'number') error(file, `labour_survey.history[${i}].${key} must be number`)
+    }
+  })
+}
+
 // ── meta check ────────────────────────────────────────────────────────────────
 function validateMeta(data, file) {
   if (!data._meta) {
@@ -141,6 +165,7 @@ const validators = {
   'hiring.json': validateHiring,
   'blr-ground.json': validateBLR,
   'education.json': validateEducation,
+  'public-data.json': validatePublicData,
   'scores.json': validateScores,
 }
 

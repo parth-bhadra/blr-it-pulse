@@ -3,6 +3,7 @@ import Header from './components/Header.jsx'
 import RiskMeter from './components/RiskMeter.jsx'
 import MarketLayer from './components/MarketLayer.jsx'
 import HiringLayer from './components/HiringLayer.jsx'
+import PublicDataLayer from './components/PublicDataLayer.jsx'
 import BLRGroundLayer from './components/BLRGroundLayer.jsx'
 import EducationLayer from './components/EducationLayer.jsx'
 import SignalFeed from './components/SignalFeed.jsx'
@@ -16,6 +17,7 @@ import { calculateScore } from './score.js'
 
 import scoresData from '../data/scores.json'
 import marketData from '../data/market.json'
+import publicData from '../data/public-data.json'
 import hiringData from '../data/hiring.json'
 import blrData from '../data/blr-ground.json'
 import educationData from '../data/education.json'
@@ -45,6 +47,9 @@ export default function App() {
 
         <SectionLabel updated={educationData._meta.last_updated}>Layer 4 — Education &amp; placement signals (bi-annual)</SectionLabel>
         <EducationLayer education={educationData} />
+
+        <SectionLabel updated={publicData._meta.last_updated}>Public IT jobs data (official &amp; open sources)</SectionLabel>
+        <PublicDataLayer data={publicData} />
 
         <SignalFeed signals={scoresData.signal_feed} />
 
