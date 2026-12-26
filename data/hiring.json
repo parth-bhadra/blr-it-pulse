@@ -186,6 +186,11 @@
           "source": "adzuna",
           "query": "helpdesk"
         },
+        "fresher_it": {
+          "count": 133,
+          "source": "adzuna",
+          "query": "fresher [it-jobs]"
+        },
         "data_engineering": {
           "count": 3333,
           "source": "adzuna",
