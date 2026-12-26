@@ -37,7 +37,7 @@ jobs:
             
             Auto-fetched latest data:
             - Nifty IT Index & stock prices
-            - Job posting counts from [The Adzuna API](https://www.adzuna.in), or Naukri where marked
+            - Job posting counts from [The Adzuna API](https://www.adzuna.in)
             
             ⚠️ **Note**: Please review hiring data before merging.
           branch: auto/data-update

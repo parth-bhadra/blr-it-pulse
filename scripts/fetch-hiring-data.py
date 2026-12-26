@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 BLR IT Pulse - Hiring Data Fetcher
-Fetches job posting data from Adzuna API (primary) with Naukri scraping fallback.
+Fetches job posting counts from the Adzuna API. If Adzuna is unavailable, the
+week has no count.
 
 Run: python scripts/fetch-hiring-data.py
 
@@ -16,8 +17,6 @@ and search term; until then the maintained values are left alone.
 
 import json
 import os
-import sys
-import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -34,12 +33,12 @@ ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
 # adzuna_category limits a broad term to one of Adzuna's own job categories.
 # Changing a term or category restarts the year-over-year comparison for that category.
 SEARCH_CONFIGS = {
-    "manual_qa": {"adzuna": "manual testing", "naukri": "manual testing jobs bangalore"},
-    "l1_l2_support": {"adzuna": "helpdesk", "naukri": "it support helpdesk jobs bangalore"},
-    "fresher_it": {"adzuna": "fresher", "adzuna_category": "it-jobs", "naukri": "software engineer fresher jobs bangalore"},
-    "data_engineering": {"adzuna": "data engineer", "naukri": "data engineer jobs bangalore"},
-    "ai_ml": {"adzuna": "machine learning", "naukri": "machine learning engineer jobs bangalore"},
-    "cloud_security": {"adzuna": "cloud security", "naukri": "cloud security engineer jobs bangalore"},
+    "manual_qa": {"adzuna": "manual testing"},
+    "l1_l2_support": {"adzuna": "helpdesk"},
+    "fresher_it": {"adzuna": "fresher", "adzuna_category": "it-jobs"},
+    "data_engineering": {"adzuna": "data engineer"},
+    "ai_ml": {"adzuna": "machine learning"},
+    "cloud_security": {"adzuna": "cloud security"},
 }
 
 # Adzuna's terms require this credit wherever its counts are published.
@@ -123,38 +122,6 @@ def calculate_signal(yoy_pct):
     return "growing"
 
 
-def try_naukri_fallback(search_term):
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        return None
-
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            context = browser.new_context(
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-            )
-            page = context.new_page()
-
-            url = f"https://www.naukri.com/jobs-in-bangalore-{search_term.replace(' ', '-')}"
-            page.goto(url, timeout=30000, wait_until="domcontentloaded")
-            time.sleep(2)
-
-            page.wait_for_selector(".count-heading", timeout=10000)
-            count_text = page.locator(".count-heading").text_content()
-
-            count = 0
-            for char in count_text:
-                if char.isdigit():
-                    count = count * 10 + int(char)
-
-            browser.close()
-            return count if count > 0 else None
-    except Exception:
-        return None
-
-
 def fetch_job_counts():
     counts = {}
 
@@ -162,22 +129,17 @@ def fetch_job_counts():
         print(f"  Fetching: {job_id}")
 
         category = config.get("adzuna_category")
-        source, query = "adzuna", config["adzuna"]
+        query = config["adzuna"]
         count = fetch_adzuna_count(query, category)
         if category:
             query = f"{query} [{category}]"
-
-        if count is None:
-            print("    Adzuna unavailable, trying Naukri fallback...")
-            source, query = "naukri", config["naukri"]
-            count = try_naukri_fallback(query)
 
         if count is None:
             print("    Failed, no count recorded")
         elif count < MIN_PLAUSIBLE_COUNT:
             print(f"    Ignored: {count} jobs for '{query}' is too few to be real")
         else:
-            counts[job_id] = {"count": count, "source": source, "query": query}
+            counts[job_id] = {"count": count, "source": "adzuna", "query": query}
             print(f"    Found: {count} jobs")
 
     return counts
@@ -186,19 +148,17 @@ def fetch_job_counts():
 def main():
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M')}] Fetching hiring data...")
 
-    if ADZUNA_APP_ID and ADZUNA_APP_KEY:
-        print("Using Adzuna API (primary) + Naukri fallback")
-    else:
-        print("Adzuna credentials not set. Using Naukri scraping only.")
-        print("Get free API keys at: https://developer.adzuna.com")
+    if not (ADZUNA_APP_ID and ADZUNA_APP_KEY):
+        print("Adzuna credentials not set. Get free API keys at: https://developer.adzuna.com")
 
     today = datetime.now().strftime("%Y-%m-%d")
     data = load_json(HIRING_FILE)
     counts = fetch_job_counts()
 
     if not counts:
-        print("Error: no usable job counts, hiring.json left unchanged")
-        sys.exit(1)
+        # "::warning::" makes GitHub show this on the run. Market data is still published.
+        print("::warning::No job counts this week, hiring.json left unchanged")
+        return
 
     published = False
     for job in data["job_postings"]:

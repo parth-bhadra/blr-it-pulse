@@ -112,7 +112,7 @@ docker build -t blr-it-pulse-data .
 # Fetch all data
 docker run --rm -v "$(pwd)/data:/app/data" blr-it-pulse-data
 
-# With Adzuna API keys (for better job data)
+# With Adzuna API keys (needed for job counts)
 docker run --rm \
   -v "$(pwd)/data:/app/data" \
   -e ADZUNA_APP_ID=xxx \
@@ -157,7 +157,7 @@ blr-it-pulse/
 │   ├── validate-data.js     # JSON schema validator (run in CI)
 │   ├── fetch-all-data.py     # Master script (runs all fetchers)
 │   ├── fetch-market-data.py  # Nifty IT Index & stock prices
-│   └── fetch-hiring-data.py  # Job counts (Adzuna API / Naukri)
+│   └── fetch-hiring-data.py  # Job counts (Adzuna API)
 │
 ├── .github/
 │   ├── workflows/
@@ -169,7 +169,7 @@ blr-it-pulse/
 │
 ├── Dockerfile               # Data fetcher container
 ├── .dockerignore
-├── requirements.txt         # Python dependencies (yfinance, playwright)
+├── requirements.txt         # Python dependencies (yfinance, requests)
 ├── CONTRIBUTING.md
 └── README.md
 ```
