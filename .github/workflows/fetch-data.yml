@@ -36,7 +36,7 @@ jobs:
             ## Auto Data Update
             
             Auto-fetched latest data:
-            - BSE IT Index & stock prices
+            - Nifty IT Index & stock prices
             - Job posting counts (Adzuna API / Naukri)
             
             ⚠️ **Note**: Please review hiring data before merging.

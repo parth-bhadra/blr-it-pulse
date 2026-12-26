@@ -39,14 +39,14 @@ blr-it-pulse/
 │       └── data_point.yml
 │
 ├── data/                    # Tracked indicator data
-│   ├── market.json         # BSE IT index, IT stocks, US layoffs
+│   ├── market.json         # Nifty IT index, IT stocks, US layoffs
 │   ├── hiring.json         # Job postings, campus hiring
 │   ├── blr-ground.json     # Real estate, consumer economy
 │   ├── education.json      # Placements, role risk matrix
 │   └── scores.json         # Composite risk score
 │
 ├── scripts/
-│   ├── fetch-market-data.py   # Fetches BSE index, stock prices
+│   ├── fetch-market-data.py   # Fetches Nifty IT index, stock prices
 │   ├── fetch-hiring-data.py   # Fetches job counts (Adzuna + Naukri)
 │   ├── fetch-all-data.py      # Runs both fetchers
 │   └── validate-data.js       # JSON schema validator
@@ -79,7 +79,7 @@ blr-it-pulse/
 | Layer | Source File | Update Frequency | Update Method |
 |-------|-------------|------------------|---------------|
 | **Market signals** | `market.json` | Weekly (auto) | Yahoo Finance API |
-| **Hiring signals** | `hiring.json` | Weekly (auto) | Adzuna API + Naukri fallback |
+| **Hiring signals** | `hiring.json` | Monthly, plus weekly raw counts (auto) | Adzuna API + Naukri fallback |
 | **BLR ground truth** | `blr-ground.json` | Quarterly | Community PR |
 | **Education & placement** | `education.json` | Bi-annual | Community PR |
 
@@ -87,7 +87,8 @@ blr-it-pulse/
 
 | Data | Source | Automatable |
 |------|--------|-------------|
-| BSE IT Index | Yahoo Finance (`^CNXIT`) | ✅ Yes |
+| Nifty IT Index | Yahoo Finance (`^CNXIT`) | ✅ Yes |
+| Nifty 50 | Yahoo Finance (`^NSEI`) | ✅ Yes |
 | Stock prices | Yahoo Finance (TCS.NS, etc.) | ✅ Yes |
 | Job posting counts | Adzuna API + Naukri scrape | ⚠️ Partial |
 | Campus hiring | Company press releases | ❌ Manual |
@@ -98,8 +99,8 @@ blr-it-pulse/
 Automated data files preserve historical snapshots before each update:
 
 - **Location**: `snapshots[]` array within each data file
-- **Retention**: Last 52 weekly snapshots (1 year)
-- **Trigger**: Automatically saved by fetch scripts before updating current values
+- **Retention**: Last 52 weekly snapshots (60 for hiring counts)
+- **Trigger**: Automatically saved by fetch scripts on each run
 - **Access**: Available in frontend via `data.market.json.snapshots`
 
 Example snapshot structure:
@@ -159,7 +160,7 @@ App (App.jsx)
 ### Market Data Fetcher (`scripts/fetch-market-data.py`)
 
 Fetches from Yahoo Finance:
-- BSE IT Index (`^CNXIT`) with 6-month history
+- Nifty IT Index (`^CNXIT`) and Nifty 50 (`^NSEI`), with the last close of each of the past 6 months
 - Stock prices: TCS, INFY, WIPRO, HCLTECH
 - Auto-calculates signal based on trend
 
@@ -168,6 +169,11 @@ Fetches from Yahoo Finance:
 Sources (in order of preference):
 1. **Adzuna API** (primary) - Free job aggregation API
 2. **Naukri.com scraping** (fallback) - Playwright-based
+
+Raw counts are saved in `snapshots[].job_counts` with their source and search term.
+The year-over-year figures on the dashboard change only when there is a count from
+about a year earlier for the same source and term. Until then, the figures
+maintained by hand stay in place. Counts below 20 are ignored as failed searches.
 
 Job categories tracked:
 - Manual QA / Testing

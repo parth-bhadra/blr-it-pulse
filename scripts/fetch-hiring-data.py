@@ -8,13 +8,17 @@ Run: python scripts/fetch-hiring-data.py
 Environment variables:
   ADZUNA_APP_ID - Your Adzuna App ID (https://developer.adzuna.com)
   ADZUNA_APP_KEY - Your Adzuna App Key
+
+Each run stores the raw counts in snapshots[]. A year-over-year change is only
+published once there is a count from about a year earlier for the same source
+and search term; until then the maintained values are left alone.
 """
 
 import json
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -26,14 +30,24 @@ HIRING_FILE = DATA_DIR / "hiring.json"
 ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
 ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
 
+# Adzuna only returns ads that match every word, so keep its terms short.
+# Changing a term restarts the year-over-year comparison for that category.
 SEARCH_CONFIGS = {
     "manual_qa": {"adzuna": "manual testing", "naukri": "manual testing jobs bangalore"},
-    "l1_l2_support": {"adzuna": "it support helpdesk", "naukri": "it support helpdesk jobs bangalore"},
-    "fresher_it": {"adzuna": "software engineer fresher", "naukri": "software engineer fresher jobs bangalore"},
+    "l1_l2_support": {"adzuna": "helpdesk", "naukri": "it support helpdesk jobs bangalore"},
+    "fresher_it": {"adzuna": "software fresher", "naukri": "software engineer fresher jobs bangalore"},
     "data_engineering": {"adzuna": "data engineer", "naukri": "data engineer jobs bangalore"},
-    "ai_ml": {"adzuna": "machine learning engineer", "naukri": "machine learning engineer jobs bangalore"},
-    "cloud_security": {"adzuna": "cloud security engineer", "naukri": "cloud security engineer jobs bangalore"},
+    "ai_ml": {"adzuna": "machine learning", "naukri": "machine learning engineer jobs bangalore"},
+    "cloud_security": {"adzuna": "cloud security", "naukri": "cloud security engineer jobs bangalore"},
 }
+
+# Fewer postings than this in all of Bangalore means the search is broken.
+MIN_PLAUSIBLE_COUNT = 20
+
+# Weekly snapshots to keep: a year, plus slack for the comparison below.
+MAX_SNAPSHOTS = 60
+YEAR_AGO_DAYS = 364
+YEAR_AGO_TOLERANCE_DAYS = 21
 
 
 def load_json(filepath):
@@ -43,21 +57,28 @@ def load_json(filepath):
 
 def save_json(filepath, data):
     with open(filepath, "w") as f:
-        json.dump(data, f, indent=2)
+        json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
-def create_snapshot(data):
-    import copy
-    snapshot = {
-        "date": datetime.now().strftime("%Y-%m-%d"),
-        "job_postings": copy.deepcopy(data.get("job_postings", [])),
-        "jd_signals": copy.deepcopy(data.get("jd_signals", {})),
-    }
-    if "snapshots" not in data:
-        data["snapshots"] = []
-    data["snapshots"].insert(0, snapshot)
-    data["snapshots"] = data["snapshots"][:52]
+def add_snapshot(data, counts, today):
+    snapshots = [s for s in data.get("snapshots", []) if s["date"] != today]
+    snapshots.insert(0, {"date": today, "job_counts": counts})
+    data["snapshots"] = snapshots[:MAX_SNAPSHOTS]
+
+
+def find_year_ago_count(data, job_id, latest, today):
+    """Count from about a year before today, for the same source and search term."""
+    target = datetime.strptime(today, "%Y-%m-%d") - timedelta(days=YEAR_AGO_DAYS)
+    best = None
+    for snapshot in data.get("snapshots", []):
+        old = snapshot.get("job_counts", {}).get(job_id)
+        if not old or (old["source"], old["query"]) != (latest["source"], latest["query"]):
+            continue
+        gap = abs((datetime.strptime(snapshot["date"], "%Y-%m-%d") - target).days)
+        if gap <= YEAR_AGO_TOLERANCE_DAYS and (best is None or gap < best[0]):
+            best = (gap, old["count"])
+    return best[1] if best else None
 
 
 def fetch_adzuna_count(search_term, location="Bangalore"):
@@ -126,25 +147,28 @@ def try_naukri_fallback(search_term):
 
 
 def fetch_job_counts():
-    current_counts = {}
+    counts = {}
 
     for job_id, config in SEARCH_CONFIGS.items():
         print(f"  Fetching: {job_id}")
 
-        count = fetch_adzuna_count(config["adzuna"])
+        source, query = "adzuna", config["adzuna"]
+        count = fetch_adzuna_count(query)
 
         if count is None:
-            print(f"    Adzuna unavailable, trying Naukri fallback...")
-            count = try_naukri_fallback(config["naukri"])
+            print("    Adzuna unavailable, trying Naukri fallback...")
+            source, query = "naukri", config["naukri"]
+            count = try_naukri_fallback(query)
 
-        if count is not None:
-            current_counts[job_id] = count
-            print(f"    Found: {count} jobs")
+        if count is None:
+            print("    Failed, no count recorded")
+        elif count < MIN_PLAUSIBLE_COUNT:
+            print(f"    Ignored: {count} jobs for '{query}' is too few to be real")
         else:
-            print(f"    Failed, keeping existing")
-            current_counts[job_id] = None
+            counts[job_id] = {"count": count, "source": source, "query": query}
+            print(f"    Found: {count} jobs")
 
-    return current_counts
+    return counts
 
 
 def main():
@@ -156,36 +180,41 @@ def main():
         print("Adzuna credentials not set. Using Naukri scraping only.")
         print("Get free API keys at: https://developer.adzuna.com")
 
+    today = datetime.now().strftime("%Y-%m-%d")
     data = load_json(HIRING_FILE)
-    current_counts = fetch_job_counts()
+    counts = fetch_job_counts()
 
+    if not counts:
+        print("Error: no usable job counts, hiring.json left unchanged")
+        sys.exit(1)
+
+    published = False
     for job in data["job_postings"]:
-        job_id = job["id"]
+        latest = counts.get(job["id"])
+        if latest is None:
+            continue
 
-        if current_counts.get(job_id) is not None:
-            current = current_counts[job_id]
-            prev = job.get("current_monthly_postings", current)
+        previous = find_year_ago_count(data, job["id"], latest, today)
+        if previous is None:
+            print(f"  {job['id']}: {latest['count']} jobs (no year-ago count yet)")
+            continue
 
-            if prev > 0 and current > 0:
-                yoy_change = round(((current - prev) / prev) * 100, 1)
-            else:
-                yoy_change = 0
+        yoy_change = round((latest["count"] - previous) / previous * 100, 1)
+        job["current_monthly_postings"] = latest["count"]
+        job["prev_year_monthly_postings"] = previous
+        job["yoy_change_pct"] = yoy_change
+        job["signal"] = calculate_signal(yoy_change)
+        job["trend"] = (job["trend"] + [yoy_change])[-6:]
+        published = True
+        print(f"  {job['id']}: {latest['count']} jobs (YoY: {yoy_change:+.1f}%)")
 
-            job["current_monthly_postings"] = current
-            job["yoy_change_pct"] = yoy_change
-            job["signal"] = calculate_signal(yoy_change)
+    add_snapshot(data, counts, today)
 
-            if len(job["trend"]) >= 6:
-                job["trend"] = job["trend"][1:] + [yoy_change]
-            else:
-                job["trend"].append(yoy_change)
+    # last_updated dates the values shown on the dashboard, not the raw counts.
+    if published:
+        data["_meta"]["last_updated"] = today
+        data["_meta"]["updated_by"] = "auto-fetcher"
 
-            print(f"  {job_id}: {current} jobs (YoY: {yoy_change:+.1f}%)")
-
-    data["_meta"]["last_updated"] = datetime.now().strftime("%Y-%m-%d")
-    data["_meta"]["updated_by"] = "auto-fetcher"
-
-    create_snapshot(data)
     save_json(HIRING_FILE, data)
     print("Done!")
 

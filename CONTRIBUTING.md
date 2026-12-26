@@ -24,7 +24,7 @@ First off — thank you. This dashboard only works if the community keeps the da
 
 | What you're updating | File |
 |---|---|
-| BSE IT index, stock prices, US layoffs | `data/market.json` |
+| Nifty IT index, stock prices, US layoffs | `data/market.json` |
 | Naukri/LinkedIn job posting volumes, campus hiring | `data/hiring.json` |
 | Office real estate, vehicle registrations, F&B, upskilling | `data/blr-ground.json` |
 | College placement rates, salary data | `data/education.json` |
@@ -45,7 +45,7 @@ Every file has a `_meta` block at the top. Always update `last_updated` and `upd
 
 ### Updating a numeric indicator
 
-Find the relevant key and update the value. For example, to update the BSE IT index in `market.json`:
+Find the relevant key and update the value. For example, to update the Nifty IT index in `market.json`:
 
 ```json
 "bse_it_index": {
