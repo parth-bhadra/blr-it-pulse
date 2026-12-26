@@ -167,7 +167,7 @@ Fetches from Yahoo Finance:
 ### Hiring Data Fetcher (`scripts/fetch-hiring-data.py`)
 
 Sources (in order of preference):
-1. **Adzuna API** (primary) - Free job aggregation API
+1. **Adzuna API** (primary) - Free job aggregation API. Its terms require a credit wherever the data is published: the script writes it to `_meta.attribution`, and the hiring card shows it next to any Adzuna figure.
 2. **Naukri.com scraping** (fallback) - Playwright-based
 
 Raw counts are saved in `snapshots[].job_counts` with their source and search term.

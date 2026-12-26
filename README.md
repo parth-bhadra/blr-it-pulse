@@ -211,6 +211,12 @@ The goal is not to spread fear. It's to replace anxiety with information.
 
 ---
 
+## Data credits
+
+The weekly job counts marked `adzuna` in `data/hiring.json` are from [The Adzuna API](https://www.adzuna.in). The job figures currently shown on the dashboard were entered by hand and are not from Adzuna.
+
+---
+
 ## License
 
 [MIT](LICENSE) — free to fork, adapt, and deploy for other cities or contexts.

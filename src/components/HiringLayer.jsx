@@ -20,6 +20,8 @@ function signalToDir(signal) {
 
 export default function HiringLayer({ hiring }) {
   const { job_postings, jd_signals, campus_hiring } = hiring
+  // Set by the fetch script once it publishes a figure; hand-entered figures have no source.
+  const adzunaJobs = job_postings.filter(jp => jp.source === 'adzuna')
 
   const campusData = {
     labels: ['FY22', 'FY23', 'FY24', 'FY25', 'FY26e'],
@@ -49,6 +51,12 @@ export default function HiringLayer({ hiring }) {
               changeDir={signalToDir(jp.signal)}
             />
           ))}
+          {adzunaJobs.length > 0 && (
+            <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '10px' }}>
+              {adzunaJobs.map(jp => jp.label).join(', ')}: data from{' '}
+              <a href={hiring._meta.attribution.url} target="_blank" rel="noopener noreferrer">The Adzuna API</a>
+            </div>
+          )}
           <div style={{ marginTop: '12px', padding: '8px 10px', background: 'var(--bg3)', borderRadius: '4px' }}>
             <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)' }}>
               "AI tools required" in JDs

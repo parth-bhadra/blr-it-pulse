@@ -42,6 +42,12 @@ SEARCH_CONFIGS = {
     "cloud_security": {"adzuna": "cloud security", "naukri": "cloud security engineer jobs bangalore"},
 }
 
+# Adzuna's terms require this credit wherever its counts are published.
+ADZUNA_ATTRIBUTION = {
+    "text": 'Job counts marked "adzuna" are from The Adzuna API',
+    "url": "https://www.adzuna.in",
+}
+
 # Fewer postings than this in all of Bangalore means the search is broken.
 MIN_PLAUSIBLE_COUNT = 20
 
@@ -206,6 +212,7 @@ def main():
             continue
 
         yoy_change = round((latest["count"] - previous) / previous * 100, 1)
+        job["source"] = latest["source"]
         job["current_monthly_postings"] = latest["count"]
         job["prev_year_monthly_postings"] = previous
         job["yoy_change_pct"] = yoy_change
@@ -215,6 +222,7 @@ def main():
         print(f"  {job['id']}: {latest['count']} jobs (YoY: {yoy_change:+.1f}%)")
 
     add_snapshot(data, counts, today)
+    data["_meta"]["attribution"] = ADZUNA_ATTRIBUTION
 
     # last_updated dates the values shown on the dashboard, not the raw counts.
     if published:

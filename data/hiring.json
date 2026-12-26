@@ -10,6 +10,10 @@
     ],
     "last_updated": "2026-03-18",
     "updated_by": "maintainer",
+    "attribution": {
+      "text": "Job counts marked \"adzuna\" are from The Adzuna API",
+      "url": "https://www.adzuna.in"
+    },
     "how_to_update": "Track naukri.com/jobs/bangalore?category=it monthly. Count postings for each role category, update yoy_change_pct."
   },
   "job_postings": [
