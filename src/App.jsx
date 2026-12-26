@@ -5,7 +5,7 @@ import MarketLayer from './components/MarketLayer.jsx'
 import HiringLayer from './components/HiringLayer.jsx'
 import PublicDataLayer from './components/PublicDataLayer.jsx'
 import BLRGroundLayer from './components/BLRGroundLayer.jsx'
-import EducationLayer from './components/EducationLayer.jsx'
+import IndiaLayoffsLayer from './components/IndiaLayoffsLayer.jsx'
 import SignalFeed from './components/SignalFeed.jsx'
 import ContributeBar from './components/ContributeBar.jsx'
 import Footer from './components/Footer.jsx'
@@ -20,9 +20,9 @@ import marketData from '../data/market.json'
 import publicData from '../data/public-data.json'
 import hiringData from '../data/hiring.json'
 import blrData from '../data/blr-ground.json'
-import educationData from '../data/education.json'
+import layoffsData from '../data/india-layoffs.json'
 
-const score = calculateScore({ scores: scoresData, market: marketData, hiring: hiringData, blr: blrData, publicData })
+const score = calculateScore({ scores: scoresData, market: marketData, blr: blrData, publicData })
 const latestDate = score.layers.flatMap(layer => layer.indicators.map(i => i.date)).sort().at(-1)
 
 export default function App() {
@@ -34,7 +34,7 @@ export default function App() {
 
       <main style={{ flex: 1, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
 
-        <RiskMeter score={score} description={scoresData.score.description} />
+        <RiskMeter score={score} description={scoresData.score.description} ruleChange={scoresData.score.rule_change} />
 
         <SectionLabel updated={marketData._meta.last_updated}>Layer 1 — Market signals (auto-updated weekly)</SectionLabel>
         <MarketLayer market={marketData} />
@@ -42,11 +42,11 @@ export default function App() {
         <SectionLabel>Layer 2 — Hiring signals</SectionLabel>
         <HiringLayer hiring={hiringData} />
 
-        <SectionLabel>Layer 3 — Bangalore ground truth (community tracked · quarterly)</SectionLabel>
+        <SectionLabel>Layer 3 — Bangalore office space (quarterly)</SectionLabel>
         <BLRGroundLayer blr={blrData} />
 
-        <SectionLabel updated={educationData._meta.last_updated}>Layer 4 — Education &amp; placement signals (bi-annual)</SectionLabel>
-        <EducationLayer education={educationData} />
+        <SectionLabel updated={layoffsData._meta.last_updated}>IT layoffs in India (updated by hand)</SectionLabel>
+        <IndiaLayoffsLayer layoffs={layoffsData.layoffs} />
 
         <SectionLabel updated={publicData._meta.last_updated}>Public IT jobs data (official &amp; open sources)</SectionLabel>
         <PublicDataLayer data={publicData} />

@@ -19,33 +19,31 @@ Built for IT professionals in Bangalore who want to track — not guess — how 
 
 ## What this tracks
 
-The dashboard is organized into 4 signal layers, each updated at different cadences:
+The dashboard is organized into the sections below, each updated at different cadences:
 
 ### Layer 1 — Market signals (weekly, auto)
-- Nifty IT Index and major IT stocks (TCS, Infosys, Wipro, HCL)
-- Global tech layoff volumes via Layoffs.fyi — historically precedes Bangalore impact by 2–3 quarters
-- Utilisation rates from quarterly earnings commentary
+- Nifty IT Index, compared with the Nifty 50
+- Global tech layoff volumes via Layoffs.fyi (by hand)
 
 ### Layer 2 — Hiring signals (job ads weekly, auto)
 - Job ads by role category on Adzuna: Manual QA, L1/L2 Support, Fresher IT, AI/ML, Cloud/Security
-- Campus hiring numbers from Big 4 IT companies
+- Freshers hired by the Big 4 IT companies, as they reported them, with links (yearly, by hand)
 
 ### Public IT jobs data (official and open sources)
 - Staff numbers and attrition at TCS, Infosys, Wipro and HCLTech, from their quarterly results documents (by hand)
 - IT and communications' share of urban workers in Karnataka and India, from the government's [Periodic Labour Force Survey](https://esankhyiki.mospi.gov.in) (yearly, auto)
 - US software job ads from [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (weekly, auto)
+- India's software exports, from the Reserve Bank of India's yearly survey (by hand)
+- Staff utilisation at Infosys and Wipro, the two of the four that publish it (by hand)
 
-These figures are not part of the risk score.
+Of these, only the staff numbers are part of the risk score.
 
-### Layer 3 — BLR ground truth (quarterly, community)
-- Grade A office absorption and vacancy rates (Whitefield, ORR, Electronic City, Hebbal)
-- Consumer economy proxies: vehicle registrations, residential demand, F&B index
-- Upskilling enrollment spikes (counter-intuitive anxiety indicator)
+### Layer 3 — Bangalore office space (quarterly, by hand)
+- Grade A office absorption and vacancy rates from Cushman & Wakefield
 
-### Layer 4 — Education & placement (bi-annual, community)
-- Placement rates at top-tier Bangalore engineering colleges
-- Average offer packages and offer-to-joining ratios
-- Role disruption risk matrix with actionable career pivots
+### IT layoffs in India (by hand)
+- Job cuts by company, each with a link. Numbers the company confirmed are kept apart from media reports.
+- Not part of the risk score
 
 ---
 
@@ -55,11 +53,17 @@ Calculated from the data files by [`src/score.js`](src/score.js), so it changes 
 
 | Part | Weight | Indicators |
 |---|---|---|
-| Hiring | 35 | Staff at the four big IT firms, campus hiring at the same firms |
+| Hiring | 35 | Staff at the four big IT firms |
 | Market | 30 | Nifty IT index, global tech layoffs |
-| Bangalore ground | 20 | Office vacancy, office absorption, vehicle registrations |
+| Bangalore ground | 20 | Office absorption |
 
-**The rule:** each indicator is a year-over-year change. No change scores 50. A change of 50% or more for the worse scores 100, and 50% or more for the better scores 0, with a straight line in between. A part is the average of its indicators, and the score is the weighted average of the parts. Layoffs for a year in progress are scaled up to a full year first.
+**The rule:** each indicator is a year-over-year change. No change scores 50. A change of 50% or more for the worse scores 100, and 50% or more for the better scores 0, with a straight line in between. A part is the average of its indicators, and the score is the weighted average of the parts. Layoffs for a year in progress are scaled up to a full year first. Staff numbers use 10% instead of 50%, because they move far less in a year.
+
+**Rule change, 26 December 2026:** the score went from 62 to 55 on the same data. Campus hiring, office vacancy and vehicle registrations left the score, and staff numbers got the 10% scale. The job market did not get better that day.
+
+- Vacancy left because new buildings raise it even when demand is healthy.
+- Vehicle registrations left because the figure had no source that could be checked.
+- Campus hiring left because it was based on targets. It now shows actual hiring, and could return once there is a longer record.
 
 The scale and weights are judgement calls, not a forecast. The dashboard shows each indicator's change and the date of its data.
 
@@ -135,11 +139,11 @@ Get free Adzuna API keys at [developer.adzuna.com](https://developer.adzuna.com)
 ```
 blr-it-pulse/
 ├── data/                    # ← All tracked indicator data (community-maintained)
-│   ├── market.json          # Nifty IT index, stocks, global layoffs
+│   ├── market.json          # Nifty IT index, Nifty 50, global layoffs
 │   ├── hiring.json          # Job postings, campus hiring
-│   ├── blr-ground.json      # Real estate, consumer economy
-│   ├── education.json       # College placements, role risk matrix
-│   ├── public-data.json     # IT staff numbers, labour survey, US software job ads
+│   ├── blr-ground.json      # Office space
+│   ├── india-layoffs.json   # IT job cuts in India, with links
+│   ├── public-data.json     # IT staff, software exports, labour survey, US software job ads
 │   └── scores.json          # Composite score + signal feed
 │
 ├── src/
@@ -149,7 +153,8 @@ blr-it-pulse/
 │   │   ├── MarketLayer.jsx
 │   │   ├── HiringLayer.jsx
 │   │   ├── BLRGroundLayer.jsx
-│   │   ├── EducationLayer.jsx
+│   │   ├── IndiaLayoffsLayer.jsx
+│   │   ├── PublicDataLayer.jsx
 │   │   ├── SignalFeed.jsx   # Scrolling headline ticker
 │   │   ├── ContributeBar.jsx
 │   │   ├── ContributeModal.jsx
@@ -164,7 +169,7 @@ blr-it-pulse/
 │   ├── validate-data.js     # JSON schema validator (run in CI)
 │   ├── fetch-all-data.py     # Master script (runs all fetchers)
 │   ├── fetch-public-data.py  # Labour survey & US software job ads
-│   ├── fetch-market-data.py  # Nifty IT Index & stock prices
+│   ├── fetch-market-data.py  # Nifty IT Index & Nifty 50
 │   └── fetch-hiring-data.py  # Job counts (Adzuna API)
 │
 ├── .github/

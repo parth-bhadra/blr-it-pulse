@@ -1,0 +1,110 @@
+{
+  "_meta": {
+    "description": "Job cuts in India at IT and technology companies, each with a link",
+    "update_frequency": "By hand",
+    "last_updated": "2026-12-26",
+    "updated_by": "maintainer",
+    "how_to_update": "Add a cut only when a reliable published source gives a number of jobs. status is confirmed when the company itself gave or confirmed the number, and reported when it comes from unnamed sources or employees. Leave out plans that have not started, company totals with no India figure (TCS is the exception: an Indian company's own number), and social media posts. Never add the numbers up: they overlap and are not equally certain."
+  },
+  "layoffs": [
+    {
+      "company": "Google Cloud",
+      "date": "2026-11",
+      "jobs": "about 30",
+      "status": "confirmed",
+      "note": "The company denied reports of a much larger cut",
+      "source": "Business Standard",
+      "source_url": "https://www.business-standard.com/technology/tech-news/google-cloud-cuts-30-jobs-in-india-dismisses-wider-layoff-speculation-126112400384_1.html"
+    },
+    {
+      "company": "PayPal",
+      "date": "2026-08",
+      "jobs": "about 220",
+      "status": "confirmed",
+      "note": "Earlier media reports said about 600",
+      "source": "Outlook Business",
+      "source_url": "https://www.outlookbusiness.com/corporate/paypal-cuts-220-jobs-in-india-as-part-of-global-turnaround-plan"
+    },
+    {
+      "company": "Flipkart",
+      "date": "2026-03",
+      "jobs": "about 300",
+      "status": "confirmed",
+      "note": "Exits after its yearly performance review",
+      "source": "People Matters",
+      "source_url": "https://www.peoplematters.in/news/strategic-hr/flipkart-confirms-around-300-job-cuts-in-routine-performance-review-48702"
+    },
+    {
+      "company": "TCS",
+      "date": "2025-07",
+      "jobs": "about 12,000",
+      "status": "confirmed",
+      "note": "2% of staff worldwide, no India figure. TCS said in April 2026 that it was complete.",
+      "source": "TechCrunch, via Yahoo Finance",
+      "source_url": "https://finance.yahoo.com/news/indian-tech-company-tcs-cut-103558769.html"
+    },
+    {
+      "company": "Swiggy Instamart",
+      "date": "2026-11",
+      "jobs": "340",
+      "status": "reported",
+      "note": "Unnamed sources",
+      "source": "Business Standard",
+      "source_url": "https://www.business-standard.com/companies/news/swiggy-instamart-cuts-340-jobs-restructuring-gen-ai-profitability-126112700516_1.html"
+    },
+    {
+      "company": "Qualcomm",
+      "date": "2026-11",
+      "jobs": "over 1,000",
+      "status": "reported",
+      "note": "Unnamed sources. No reply from the company.",
+      "source": "Deccan Herald",
+      "source_url": "https://www.deccanherald.com/business/companies/qualcomm-begins-layoffs-in-india-over-1000-employees-likely-to-be-impacted-4215201"
+    },
+    {
+      "company": "Innodata",
+      "date": "2026-10",
+      "jobs": "nearly 550",
+      "status": "reported",
+      "note": "An employee, cited by India Today",
+      "source": "People Matters",
+      "source_url": "https://www.peoplematters.in/news/strategic-hr/innodata-lays-off-nearly-550-employees-in-india-job-cuts-reported-in-the-philippines-53002"
+    },
+    {
+      "company": "Oracle, second round",
+      "date": "2026-09",
+      "jobs": "over 1,000",
+      "status": "reported",
+      "note": "Unnamed sources. No reply from the company.",
+      "source": "Deccan Herald",
+      "source_url": "https://www.deccanherald.com/business/companies/oracle-begins-fresh-round-of-layoffs-over-1000-indian-employees-set-to-lose-jobs-4147165"
+    },
+    {
+      "company": "Visa",
+      "date": "2026-08",
+      "jobs": "about 500",
+      "status": "reported",
+      "note": "Unnamed sources. Visa confirmed 2,600 worldwide but gave no India figure.",
+      "source": "Outlook Business",
+      "source_url": "https://www.outlookbusiness.com/corporate/visa-cuts-2600-jobs-in-ai-overhaul-bengaluru-among-key-hubs-hit"
+    },
+    {
+      "company": "Oracle",
+      "date": "2026-03",
+      "jobs": "about 12,000",
+      "status": "reported",
+      "note": "Two affected employees, cited by PTI. Oracle declined to comment.",
+      "source": "Business Standard",
+      "source_url": "https://www.business-standard.com/companies/news/oracle-lays-off-12-000-employees-in-india-another-round-likely-in-a-month-126033101247_1.html"
+    },
+    {
+      "company": "Amazon",
+      "date": "2026-01",
+      "jobs": "500 to 700",
+      "status": "reported",
+      "note": "Unnamed sources. Amazon confirmed 16,000 worldwide but gave no India figure.",
+      "source": "Business Standard",
+      "source_url": "https://www.business-standard.com/companies/news/amazon-s-global-layoffs-likely-to-impact-nearly-500-700-jobs-in-india-126012801594_1.html"
+    }
+  ]
+}

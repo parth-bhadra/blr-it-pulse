@@ -13,14 +13,12 @@ body:
     attributes:
       label: Indicator category
       options:
+        - "Layoffs — IT job cuts in India"
         - "Hiring — Staff numbers at IT firms"
-        - "Hiring — Campus placement data"
-        - "Market — BSE / NSE stock data"
-        - "Market — US tech layoffs"
-        - "BLR — Office real estate (JLL / CBRE)"
-        - "BLR — Consumer economy proxy"
-        - "BLR — Upskilling enrollment data"
-        - "Education — College placement rates"
+        - "Hiring — Campus hiring at IT firms"
+        - "Market — Nifty IT index"
+        - "Market — Global tech layoffs"
+        - "BLR — Office space (Cushman & Wakefield)"
         - "Other — New signal suggestion"
     validations:
       required: true

@@ -58,7 +58,7 @@ const changeSinceStart = ({ current, history }) =>
 const formatChange = (pct) => `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`
 
 export default function MarketLayer({ market }) {
-  const { bse_it_index, nifty_50, it_stocks, us_layoffs } = market
+  const { bse_it_index, nifty_50, us_layoffs } = market
 
   const itChange = changeSinceStart(bse_it_index)
   const niftyChange = changeSinceStart(nifty_50)
@@ -120,7 +120,7 @@ export default function MarketLayer({ market }) {
     <TwoColGrid>
       {/* Nifty IT Index */}
       <Card>
-        <CardHeader title="Nifty IT Index + IT Majors" source="NSE · weekly" />
+        <CardHeader title="Nifty IT Index" source="NSE · weekly" />
         <CardBody>
           <IndRow
             name="Nifty IT Index"
@@ -129,17 +129,6 @@ export default function MarketLayer({ market }) {
             change={`${itChange < 0 ? '▼' : '▲'} ${Math.abs(itChange).toFixed(1)}% since ${formatMonth(bse_it_index.history[0].date)}`}
             changeDir={itChange < 0 ? 'bad' : 'good'}
           />
-          {it_stocks.map(stock => (
-            <IndRow
-              key={stock.ticker}
-              name={stock.name}
-              meta={`NSE: ${stock.ticker} · Util: ${stock.utilisation_pct}%`}
-              value={`₹${stock.price_inr.toLocaleString('en-IN')}`}
-              change={stock.hiring_guidance}
-              changeDir={stock.signal === 'neutral' ? 'neutral' : 'bad'}
-            />
-          ))}
-          
           {/* Combined comparison chart */}
           <div style={{ marginTop: '16px' }}>
             <div style={{ fontSize: '11px', fontWeight: '600', color: '#374151', marginBottom: '8px' }}>
@@ -190,15 +179,8 @@ export default function MarketLayer({ market }) {
             name="AI-attributed cause"
             meta="% tied to AI by the company or press"
             value={`~${us_layoffs.ai_attributed_pct}%`}
-            change="▼ Rising share"
+            change="of 2026 layoffs"
             changeDir="bad"
-          />
-          <IndRow
-            name="Lag effect estimate"
-            meta="Time before BLR impact"
-            value={`${us_layoffs.lag_effect_quarters} qtrs`}
-            change="— Historical average"
-            changeDir="neutral"
           />
           <div style={{ height: '72px', marginTop: '12px' }}>
             <Bar data={layoffChartData} options={chartOpts} />

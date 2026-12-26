@@ -24,11 +24,11 @@ First off — thank you. This dashboard only works if the community keeps the da
 
 | What you're updating | File |
 |---|---|
-| Nifty IT index, stock prices, global layoffs | `data/market.json` |
+| Nifty IT index, global layoffs | `data/market.json` |
 | Campus hiring (job ads update automatically) | `data/hiring.json` |
-| Staff numbers and attrition at IT firms | `data/public-data.json` |
-| Office real estate, vehicle registrations, F&B, upskilling | `data/blr-ground.json` |
-| College placement rates, salary data | `data/education.json` |
+| Staff numbers, attrition and utilisation at IT firms, software exports | `data/public-data.json` |
+| Office space | `data/blr-ground.json` |
+| IT job cuts in India | `data/india-layoffs.json` |
 | Risk score weights, signal feed headlines | `data/scores.json` |
 
 ---
@@ -64,6 +64,24 @@ Then add a history entry:
 ]
 ```
 
+### Adding a layoff
+
+In `india-layoffs.json`, add to the `layoffs` array:
+
+```json
+{
+  "company": "Company name",
+  "date": "2026-11",
+  "jobs": "about 300",
+  "status": "confirmed",
+  "note": "Anything a reader needs to know about the number",
+  "source": "Publication name",
+  "source_url": "https://..."
+}
+```
+
+Use `confirmed` only when the company itself gave or confirmed the number, and `reported` when it comes from unnamed sources or employees. Leave out plans that have not started and social media posts.
+
 ### Adding a signal feed item
 
 In `scores.json`, add to the `signal_feed` array:
@@ -75,11 +93,12 @@ In `scores.json`, add to the `signal_feed` array:
   "date": "2026-04-01",
   "category": "market",
   "signal": "bearish",
-  "source": "Publication or data source name"
+  "source": "Publication or data source name",
+  "url": "https://..."
 }
 ```
 
-Valid categories: `market`, `hiring`, `blr_ground`, `education`
+Valid categories: `market`, `hiring`, `blr_ground`
 Valid signals: `bearish`, `warning`, `neutral`, `healthy`, `growing`
 
 ---
@@ -87,7 +106,7 @@ Valid signals: `bearish`, `warning`, `neutral`, `healthy`, `growing`
 ## Data quality standards
 
 - **Use publicly available data only.** Don't copy or count listings from sites whose terms forbid it, such as Naukri or LinkedIn. Published reports, company filings and government data are good sources.
-- **Always cite a source.** URLs are best. "Community observation" is acceptable with a description of methodology.
+- **Always cite a source.** Include a link that readers can check.
 - **Be conservative.** If you're unsure, note it in the PR description. Overstating risk is as harmful as understating it.
 - **Use the correct date.** Set `last_updated` to the date the data was *observed*, not the date of your PR.
 - **No invented data.** If a data point is an estimate, mark it with a note: `"note": "Estimated from the ranges in three company filings"`.

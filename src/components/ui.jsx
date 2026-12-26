@@ -47,34 +47,16 @@ export function IndRow({ name, meta, value, change, changeDir }) {
   )
 }
 
-export function RiskTag({ level }) {
-  const configs = {
-    critical: { bg: 'rgba(244,63,94,0.12)', color: 'var(--red)', border: 'rgba(244,63,94,0.2)', label: 'CRITICAL' },
-    high:     { bg: 'rgba(251,191,36,0.1)',  color: 'var(--yellow)', border: 'rgba(251,191,36,0.2)', label: 'HIGH' },
-    moderate: { bg: 'rgba(96,165,250,0.08)', color: 'var(--blue)', border: 'rgba(96,165,250,0.18)', label: 'MODERATE' },
-    low:      { bg: 'rgba(34,211,160,0.08)', color: 'var(--green)', border: 'rgba(34,211,160,0.18)', label: 'LOW RISK' },
-    very_low: { bg: 'rgba(34,211,160,0.08)', color: 'var(--green)', border: 'rgba(34,211,160,0.18)', label: 'SAFEST' },
-    growing:  { bg: 'rgba(34,211,160,0.08)', color: 'var(--green)', border: 'rgba(34,211,160,0.18)', label: 'GROWING' },
-  }
-  const c = configs[level] || configs.moderate
+export function Credit({ children }) {
   return (
-    <span style={{
-      display: 'inline-block',
-      fontFamily: 'var(--mono)',
-      fontSize: '10px',
-      fontWeight: 600,
-      padding: '2px 7px',
-      borderRadius: '3px',
-      textTransform: 'uppercase',
-      letterSpacing: '0.06em',
-      background: c.bg,
-      color: c.color,
-      border: `1px solid ${c.border}`,
-      whiteSpace: 'nowrap',
-    }}>
-      {c.label}
-    </span>
+    <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+      {children}
+    </div>
   )
+}
+
+export function SourceLink({ href, children }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 }
 
 export function SignalDot({ signal }) {

@@ -1,15 +1,16 @@
 {
   "_meta": {
-    "description": "Public IT jobs data: US software job ads, government labour survey, staff at the big IT firms",
-    "update_frequency": "Weekly (auto) for job ads and labour survey. Quarterly by hand for staff numbers.",
+    "description": "Public IT jobs data: staff at the big IT firms, software exports, US software job ads, government labour survey",
+    "update_frequency": "Weekly (auto) for job ads and labour survey. Quarterly by hand for staff numbers, yearly by hand for exports.",
     "sources": [
       "Indeed Hiring Lab",
       "MoSPI Periodic Labour Force Survey",
-      "Company fact sheets"
+      "Company fact sheets",
+      "Reserve Bank of India"
     ],
     "last_updated": "2026-12-26",
     "updated_by": "auto-fetcher",
-    "how_to_update": "Staff numbers: after each quarter's results, copy total employees and attrition from each company's fact sheet (TCS, Infosys), data sheet (Wipro) or investor release (HCLTech), move the old headcount to prev_quarter_headcount, and update source_url. The TCS and Infosys sites block automated downloads. The other two sections are overwritten by scripts/fetch-public-data.py."
+    "how_to_update": "Staff numbers: after each quarter's results, copy total employees and attrition from each company's fact sheet (TCS, Infosys), data sheet (Wipro) or investor release (HCLTech), move the old headcount to prev_quarter_headcount, and update source_url. Utilisation is excluding trainees, and only Infosys and Wipro publish it. Exports: RBI publishes its software services survey each September. The TCS and Infosys sites block automated downloads. The other two sections are overwritten by scripts/fetch-public-data.py."
   },
   "it_staff": {
     "companies": [
@@ -29,7 +30,9 @@
         "prev_quarter_headcount": 328062,
         "year_ago_headcount": 331991,
         "attrition_pct": 12.7,
-        "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/fact-sheet.pdf"
+        "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/fact-sheet.pdf",
+        "utilisation_pct": 85.4,
+        "year_ago_utilisation_pct": 85.1
       },
       {
         "name": "Wipro",
@@ -38,7 +41,9 @@
         "prev_quarter_headcount": 243044,
         "year_ago_headcount": 235492,
         "attrition_pct": 13.8,
-        "source_url": "https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/datasheet-q2fy27.pdf"
+        "source_url": "https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2026-2027/q2fy27/datasheet-q2fy27.pdf",
+        "utilisation_pct": 83.4,
+        "year_ago_utilisation_pct": 86.4
       },
       {
         "name": "HCLTech",
@@ -50,6 +55,16 @@
         "source_url": "https://nsearchives.nseindia.com/corporate/HCLTECH_12102026170757_InvestorRelease_5.pdf"
       }
     ]
+  },
+  "software_exports": {
+    "year": "2025-26",
+    "usd_bn": 221.4,
+    "prev_year_usd_bn": 204.7,
+    "yoy_change_pct": 8.2,
+    "released": "2026-09-18",
+    "note": "Excludes sales by Indian firms' overseas offices. With them: US$239.3bn, up 9.5%.",
+    "source": "Reserve Bank of India",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625"
   },
   "us_software_postings": {
     "date": "2026-12-04",

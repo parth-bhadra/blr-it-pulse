@@ -4,10 +4,10 @@ import { formatDate } from '../dates.js'
 const CIRCUMFERENCE = 2 * Math.PI * 48
 
 function scoreColor(score) {
-  if (score < 40) return 'var(--green)'
-  if (score < 55) return 'var(--blue)'
-  if (score < 70) return 'var(--yellow)'
-  if (score < 85) return 'var(--accent)'
+  if (score <= 40) return 'var(--green)'
+  if (score <= 55) return 'var(--blue)'
+  if (score <= 70) return 'var(--yellow)'
+  if (score <= 85) return 'var(--accent)'
   return 'var(--red)'
 }
 
@@ -17,9 +17,9 @@ function layerColor(score) {
   return 'var(--green)'
 }
 
-const formatChange = change => `${change > 0 ? '+' : ''}${change.toFixed(0)}%`
+const formatChange = change => `${change > 0 ? '+' : ''}${change.toFixed(Math.abs(change) < 10 ? 1 : 0)}%`
 
-export default function RiskMeter({ score, description }) {
+export default function RiskMeter({ score, description, ruleChange }) {
   const { composite, label, layers } = score
   const color = scoreColor(composite)
   const dashoffset = CIRCUMFERENCE * (1 - composite / 100)
@@ -64,6 +64,9 @@ export default function RiskMeter({ score, description }) {
         <div>
           <div className="risk-meter-title">Composite Disruption Risk Score</div>
           <div className="risk-meter-description">{description}</div>
+          <div className="risk-meter-description" style={{ marginTop: '6px' }}>
+            <strong style={{ color: 'var(--text)' }}>Rule changed {formatDate(ruleChange.date)}.</strong> {ruleChange.text}
+          </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

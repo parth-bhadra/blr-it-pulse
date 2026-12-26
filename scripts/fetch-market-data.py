@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 BLR IT Pulse - Market Data Fetcher
-Fetches the IT index, the Nifty 50 and IT stock prices.
-US layoffs figures are maintained by hand.
+Fetches the IT index and the Nifty 50.
+Global layoffs figures are maintained by hand.
 Run: python scripts/fetch-market-data.py
 """
 
@@ -40,7 +40,6 @@ def create_snapshot(data):
         "date": datetime.now().strftime("%Y-%m-%d"),
         "bse_it_index": copy.deepcopy(data.get("bse_it_index", {})),
         "nifty_50": copy.deepcopy(data.get("nifty_50", {})),
-        "it_stocks": copy.deepcopy(data.get("it_stocks", [])),
         "us_layoffs": copy.deepcopy(data.get("us_layoffs", {})),
     }
     older = [s for s in data.get("snapshots", []) if s["date"] != snapshot["date"]]
@@ -61,25 +60,6 @@ def get_index(symbol):
     history = [{"date": month, "value": value} for month, value in sorted(by_month.items())]
     year_ago = {"date": closes.index[0].strftime("%Y-%m-%d"), "value": round(closes.iloc[0])}
     return round(closes.iloc[-1]), year_ago, history[-6:]
-
-
-def get_stock_data(tickers_info):
-    stocks = []
-    
-    for ticker_info in tickers_info:
-        ticker = yf.Ticker(ticker_info["yahoo_ticker"])
-        hist = ticker.history(period="1d")
-        
-        if hist.empty:
-            stocks.append(ticker_info)
-            continue
-        
-        price = round(hist["Close"].iloc[-1] * ticker_info.get("price_multiplier", 1))
-        
-        ticker_info["price_inr"] = price
-        stocks.append(ticker_info)
-    
-    return stocks
 
 
 def calculate_signal(history_values):
@@ -126,23 +106,6 @@ def main():
         data[key]["note"] = f"{change:+.1f}% since {since}"
         print(f"  {label}: {current}")
 
-    stock_tickers = [
-        {"ticker": "TCS", "yahoo_ticker": "TCS.NS", "price_multiplier": 1},
-        {"ticker": "INFY", "yahoo_ticker": "INFY.NS", "price_multiplier": 1},
-        {"ticker": "WIPRO", "yahoo_ticker": "WIPRO.NS", "price_multiplier": 1},
-        {"ticker": "HCLTECH", "yahoo_ticker": "HCLTECH.NS", "price_multiplier": 1},
-    ]
-    
-    stocks = get_stock_data(stock_tickers)
-    
-    for stock in stocks:
-        if "price_inr" in stock:
-            for old_stock in data["it_stocks"]:
-                if old_stock["ticker"] == stock["ticker"]:
-                    old_stock["price_inr"] = stock["price_inr"]
-                    print(f"  {stock['ticker']}: {stock['price_inr']}")
-                    break
-    
     data["_meta"]["last_updated"] = datetime.now().strftime("%Y-%m-%d")
     data["_meta"]["updated_by"] = "auto-fetcher"
     
