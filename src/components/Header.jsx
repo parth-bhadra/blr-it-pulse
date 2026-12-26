@@ -1,8 +1,6 @@
-import { format } from 'date-fns'
+import { formatDate } from '../dates.js'
 
 export default function Header({ lastUpdated }) {
-  const now = new Date()
-
   return (
     <header className="header">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -20,7 +18,7 @@ export default function Header({ lastUpdated }) {
       <div className="header-right">
         <LiveBadge />
         <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)' }}>
-          Updated: {format(now, 'd MMM yyyy')}
+          Score updated: {formatDate(lastUpdated)}
         </div>
         <a
           href="https://github.com/parth-bhadra/blr-it-pulse"

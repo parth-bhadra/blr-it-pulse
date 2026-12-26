@@ -1,4 +1,5 @@
 import { Card, CardHeader, CardBody, IndRow, TwoColGrid } from './ui.jsx'
+import { formatDate, formatMonth } from '../dates.js'
 import { Line, Bar } from 'react-chartjs-2'
 import {
   Chart as ChartJS, CategoryScale, LinearScale, PointElement,
@@ -51,8 +52,17 @@ const chartOptsWithLabels = {
   },
 }
 
+const changeSinceStart = ({ current, history }) =>
+  ((current - history[0].value) / history[0].value) * 100
+
+const formatChange = (pct) => `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`
+
 export default function MarketLayer({ market }) {
   const { bse_it_index, nifty_50, it_stocks, us_layoffs } = market
+
+  const itChange = changeSinceStart(bse_it_index)
+  const niftyChange = changeSinceStart(nifty_50)
+  const itGap = itChange - niftyChange
 
   const bseChartData = {
     labels: bse_it_index.history.map(h => h.date),
@@ -109,14 +119,14 @@ export default function MarketLayer({ market }) {
     <TwoColGrid>
       {/* BSE IT Index */}
       <Card>
-        <CardHeader title="BSE IT Index + IT Majors" source="NSE · manual update" />
+        <CardHeader title="BSE IT Index + IT Majors" source="NSE · weekly" />
         <CardBody>
           <IndRow
             name="BSE IT Index"
             meta="Trailing 6-month trend"
             value={`₹${bse_it_index.current.toLocaleString('en-IN')}`}
-            change="▼ 24% since Jan 2026"
-            changeDir="bad"
+            change={`${itChange < 0 ? '▼' : '▲'} ${Math.abs(itChange).toFixed(1)}% since ${formatMonth(bse_it_index.history[0].date)}`}
+            changeDir={itChange < 0 ? 'bad' : 'good'}
           />
           {it_stocks.map(stock => (
             <IndRow
@@ -152,14 +162,14 @@ export default function MarketLayer({ market }) {
           </div>
 
           <div style={{ marginTop: '12px', padding: '10px', background: 'rgba(244,63,94,0.08)', borderRadius: '6px', fontSize: '11px', color: '#991b1b' }}>
-            <strong>Insight:</strong> IT Index down 4.8x more than Nifty — sector-specific weakness, not broad market decline
+            <strong>Insight:</strong> IT Index {formatChange(itChange)} vs Nifty {formatChange(niftyChange)} — IT {itGap < 0 ? 'behind' : 'ahead'} by {Math.abs(itGap).toFixed(1)} points
           </div>
         </CardBody>
       </Card>
 
       {/* US Layoffs */}
       <Card>
-        <CardHeader title="US Tech Layoffs" source="Layoffs.fyi · weekly" />
+        <CardHeader title="US Tech Layoffs" source={`Layoffs.fyi · manual · ${formatDate(us_layoffs.last_updated)}`} />
         <CardBody>
           <IndRow
             name="YTD 2026 Layoffs"
