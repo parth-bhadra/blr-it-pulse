@@ -1,75 +1,101 @@
 {
   "_meta": {
     "description": "Risk score weights and thresholds (the score itself is calculated in src/score.js), and the signal feed. Maintainer-editable.",
-    "last_updated": "2026-03-18"
+    "last_updated": "2026-12-26"
   },
   "score": {
-    "description": "Calculated from year-over-year changes in 7 indicators. 50 means no change from a year ago; above 70 means high structural risk.",
-    "weights": { "hiring": 35, "market": 30, "blr_ground": 20 },
+    "description": "Calculated from year-over-year changes in 4 indicators. 50 means no change from a year ago; above 70 means high structural risk.",
+    "rule_change": {
+      "date": "2026-12-26",
+      "text": "On this date the score went from 62 to 55 because the rule changed, not because the job market got better. On the same data, the old rule gives 62. The new rule leaves out three indicators (campus hiring, office vacancy and vehicle registrations) and counts staff changes on a finer scale."
+    },
+    "weights": {
+      "hiring": 35,
+      "market": 30,
+      "blr_ground": 20
+    },
     "thresholds": {
-      "low": { "max": 40, "label": "LOW", "color": "green" },
-      "moderate": { "max": 55, "label": "MODERATE", "color": "blue" },
-      "elevated": { "max": 70, "label": "ELEVATED", "color": "yellow" },
-      "high": { "max": 85, "label": "HIGH", "color": "orange" },
-      "critical": { "max": 100, "label": "CRITICAL", "color": "red" }
+      "low": {
+        "max": 40,
+        "label": "LOW",
+        "color": "green"
+      },
+      "moderate": {
+        "max": 55,
+        "label": "MODERATE",
+        "color": "blue"
+      },
+      "elevated": {
+        "max": 70,
+        "label": "ELEVATED",
+        "color": "yellow"
+      },
+      "high": {
+        "max": 85,
+        "label": "HIGH",
+        "color": "orange"
+      },
+      "critical": {
+        "max": 100,
+        "label": "CRITICAL",
+        "color": "red"
+      }
     }
   },
   "signal_feed": [
     {
-      "id": "bse_it_drop",
-      "text": "BSE IT index hits 2.5yr low in Feb 2026 — AI outsourcing fears cited",
-      "date": "2026-02-14",
+      "id": "ai_revenue_share",
+      "text": "TCS says AI is 10% of its revenue, Infosys 10.5%, while industry growth stays slow",
+      "date": "2026-12-21",
       "category": "market",
-      "signal": "bearish",
-      "source": "Economic Times"
+      "signal": "neutral",
+      "source": "YourStory",
+      "url": "https://yourstory.com/2026/12/indian-it-adapts-to-ai-reset"
     },
     {
-      "id": "tcs_q3",
-      "text": "TCS Q3: Utilisation rises to 82%, no headcount expansion planned",
-      "date": "2026-01-09",
+      "id": "google_cloud_india",
+      "text": "Google Cloud confirms about 30 job cuts in India and denies a wider layoff",
+      "date": "2026-11-24",
+      "category": "hiring",
+      "signal": "warning",
+      "source": "Business Standard",
+      "url": "https://www.business-standard.com/technology/tech-news/google-cloud-cuts-30-jobs-in-india-dismisses-wider-layoff-speculation-126112400384_1.html"
+    },
+    {
+      "id": "qualcomm_india",
+      "text": "Qualcomm begins layoffs in India, over 1,000 may be affected, sources say",
+      "date": "2026-11-11",
       "category": "hiring",
       "signal": "bearish",
-      "source": "TCS Q3 Results"
+      "source": "Deccan Herald",
+      "url": "https://www.deccanherald.com/business/companies/qualcomm-begins-layoffs-in-india-over-1000-employees-likely-to-be-impacted-4215201"
     },
     {
-      "id": "us_layoffs_2026",
-      "text": "30,000+ US tech layoffs YTD 2026 — lag effect expected in BLR by Q3",
-      "date": "2026-03-10",
-      "category": "market",
-      "signal": "bearish",
-      "source": "Layoffs.fyi"
+      "id": "big5_net_hiring",
+      "text": "Five largest IT firms add 13,918 staff in July to September, while Wipro loses 6,716",
+      "date": "2026-10-26",
+      "category": "hiring",
+      "signal": "neutral",
+      "source": "Free Press Journal",
+      "url": "https://www.freepressjournal.in/business/indian-it-giants-add-14000-employees-in-q2"
     },
     {
-      "id": "copilot_adoption",
-      "text": "GitHub Copilot adoption up 3x among Indian IT majors — productivity per dev rising",
-      "date": "2026-02-20",
-      "category": "market",
-      "signal": "bearish",
-      "source": "GitHub State of Octoverse"
-    },
-    {
-      "id": "whitefield_vacancy",
-      "text": "Whitefield office vacancy climbs to 18.4% — highest since 2020",
-      "date": "2026-03-05",
+      "id": "blr_office_q3",
+      "text": "Global companies' own centres take about 65% of Bangalore office leasing in July to September",
+      "date": "2026-10-13",
       "category": "blr_ground",
-      "signal": "warning",
-      "source": "JLL Q4 2025 Report"
+      "signal": "healthy",
+      "source": "Cushman & Wakefield",
+      "url": "https://www.cushmanwakefield.com/en/india/news/2026/10/india-office-market-growth-in-q3-2026"
     },
     {
-      "id": "upgrad_spike",
-      "text": "UpGrad reports 32% surge in BLR enrollments — workforce anxiety signal",
-      "date": "2026-02-28",
-      "category": "blr_ground",
-      "signal": "warning",
-      "source": "UpGrad press release"
-    },
-    {
-      "id": "niti_aayog",
-      "text": "NITI Aayog: India IT headcount may fall from 8M to 6M by 2031 in worst case",
-      "date": "2025-12-10",
+      "id": "software_exports",
+      "text": "India's software exports rise 8.2% to US$221.4 billion in 2025-26",
+      "date": "2026-09-18",
       "category": "market",
-      "signal": "bearish",
-      "source": "NITI Aayog report"
+      "signal": "healthy",
+      "source": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625"
     }
   ]
 }

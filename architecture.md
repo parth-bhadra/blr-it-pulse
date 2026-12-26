@@ -39,14 +39,15 @@ blr-it-pulse/
 │       └── data_point.yml
 │
 ├── data/                    # Tracked indicator data
-│   ├── market.json         # Nifty IT index, IT stocks, global layoffs
+│   ├── market.json         # Nifty IT index, Nifty 50, global layoffs
 │   ├── hiring.json         # Job ads, campus hiring
-│   ├── blr-ground.json     # Real estate, consumer economy
-│   ├── education.json      # Placements, role risk matrix
+│   ├── blr-ground.json     # Office space
+│   ├── india-layoffs.json  # IT job cuts in India, with links
+│   ├── public-data.json    # IT staff, exports, labour survey, US job ads
 │   └── scores.json         # Score weights + signal feed
 │
 ├── scripts/
-│   ├── fetch-market-data.py   # Fetches Nifty IT index, stock prices
+│   ├── fetch-market-data.py   # Fetches Nifty IT index, Nifty 50
 │   ├── fetch-hiring-data.py   # Fetches job counts (Adzuna)
 │   ├── fetch-all-data.py      # Runs both fetchers
 │   └── validate-data.js       # JSON schema validator
@@ -57,7 +58,8 @@ blr-it-pulse/
 │   ├── index.css
 │   └── components/
 │       ├── Header.jsx, RiskMeter.jsx, MarketLayer.jsx
-│       ├── HiringLayer.jsx, BLRGroundLayer.jsx, EducationLayer.jsx
+│       ├── HiringLayer.jsx, BLRGroundLayer.jsx
+│       ├── IndiaLayoffsLayer.jsx, PublicDataLayer.jsx
 │       ├── SignalFeed.jsx, ContributeBar.jsx, ContributeModal.jsx
 │       ├── Footer.jsx, ui.jsx
 │
@@ -80,8 +82,9 @@ blr-it-pulse/
 |-------|-------------|------------------|---------------|
 | **Market signals** | `market.json` | Weekly (auto) | Yahoo Finance API |
 | **Hiring signals** | `hiring.json` | Job ads weekly (auto), campus hiring by hand | Adzuna API, company reports |
-| **BLR ground truth** | `blr-ground.json` | Quarterly | Community PR |
-| **Education & placement** | `education.json` | Bi-annual | Community PR |
+| **BLR ground truth** | `blr-ground.json` | Quarterly | Cushman & Wakefield report, by hand |
+| **IT layoffs in India** | `india-layoffs.json` | As they happen | Company statements and news reports, by hand |
+| **Public IT jobs data** | `public-data.json` | Weekly (auto), staff quarterly and exports yearly by hand | See `_meta.how_to_update` |
 
 ### Data Sources
 
@@ -89,10 +92,11 @@ blr-it-pulse/
 |------|--------|-------------|
 | Nifty IT Index | Yahoo Finance (`^CNXIT`) | ✅ Yes |
 | Nifty 50 | Yahoo Finance (`^NSEI`) | ✅ Yes |
-| Stock prices | Yahoo Finance (TCS.NS, etc.) | ✅ Yes |
 | Job posting counts | Adzuna API | ✅ Yes |
-| Campus hiring | Company press releases | ❌ Manual |
-| Ground truth | Community observations | ❌ Manual |
+| Campus hiring | Company results and executives' statements | ❌ Manual |
+| Office space | Cushman & Wakefield MarketBeat | ❌ Manual |
+| IT layoffs in India | Company statements, news reports | ❌ Manual |
+| Software exports | Reserve Bank of India survey | ❌ Manual |
 
 ### Historical Snapshots
 
@@ -109,7 +113,6 @@ Example snapshot structure:
   {
     "date": "2026-03-19",
     "bse_it_index": { "current": 28580, ... },
-    "it_stocks": [...],
     "us_layoffs": {...}
   }
 ]
@@ -124,9 +127,10 @@ App (App.jsx)
 ├── Header
 ├── RiskMeter (MiniBar)
 ├── MarketLayer (Card, IndRow, Line, Bar charts)
-├── HiringLayer (Card, IndRow, Bar charts, RiskTag)
-├── BLRGroundLayer (Card, IndRow, RiskTag)
-├── EducationLayer (Card, IndRow, RiskTag)
+├── HiringLayer (Card, IndRow)
+├── BLRGroundLayer (Card, IndRow)
+├── IndiaLayoffsLayer (Card, IndRow)
+├── PublicDataLayer (Card, IndRow)
 ├── SignalFeed
 ├── ContributeBar
 ├── ContributeModal
@@ -161,7 +165,6 @@ App (App.jsx)
 
 Fetches from Yahoo Finance:
 - Nifty IT Index (`^CNXIT`) and Nifty 50 (`^NSEI`), with the last close of each of the past 6 months
-- Stock prices: TCS, INFY, WIPRO, HCLTECH
 - Auto-calculates signal based on trend
 
 ### Hiring Data Fetcher (`scripts/fetch-hiring-data.py`)

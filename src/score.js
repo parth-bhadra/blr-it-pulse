@@ -1,8 +1,10 @@
 // Risk score, calculated from the data files. The rule is described in README.md.
 //
 // Every indicator is a year-over-year change. No change scores 50, a change of
-// FULL_SCALE_PCT or more for the worse scores 100, and one for the better scores 0.
-const FULL_SCALE_PCT = 50
+// fullScalePct or more for the worse scores 100, and one for the better scores 0.
+const DEFAULT_FULL_SCALE_PCT = 50
+// Staff numbers move far less in a year than share prices or layoffs do.
+const STAFF_FULL_SCALE_PCT = 10
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -10,9 +12,9 @@ const pctChange = (now, before) => ((now - before) / before) * 100
 const sum = (items, key) => items.reduce((total, item) => total + item[key], 0)
 const mean = values => values.reduce((a, b) => a + b, 0) / values.length
 
-function indicatorScore({ change, worseWhen }) {
+function indicatorScore({ change, worseWhen, fullScalePct = DEFAULT_FULL_SCALE_PCT }) {
   const worse = worseWhen === 'up' ? change : -change
-  return Math.min(100, Math.max(0, 50 + (worse / FULL_SCALE_PCT) * 50))
+  return Math.min(100, Math.max(0, 50 + (worse / fullScalePct) * 50))
 }
 
 // Scales a year-to-date count up to a full year.
@@ -23,11 +25,10 @@ function annualise(count, asOf) {
   return (count * (end - start)) / (date.getTime() + DAY_MS - start)
 }
 
-function indicatorsByLayer({ market, hiring, blr, publicData }) {
+function indicatorsByLayer({ market, blr, publicData }) {
   const { bse_it_index: index, us_layoffs: layoffs } = market
-  const { campus_hiring: campus } = hiring
   const { companies: employers } = publicData.it_staff
-  const { commercial_realestate: office, consumer_economy: consumer } = blr
+  const { commercial_realestate: office } = blr
 
   return {
     hiring: [
@@ -35,13 +36,8 @@ function indicatorsByLayer({ market, hiring, blr, publicData }) {
         label: 'Big IT staff',
         change: pctChange(sum(employers, 'headcount'), sum(employers, 'year_ago_headcount')),
         worseWhen: 'down',
+        fullScalePct: STAFF_FULL_SCALE_PCT,
         date: employers.map(co => co.quarter_end).sort()[0],
-      },
-      {
-        label: 'Campus hiring',
-        change: pctChange(sum(campus.companies, 'fy26_target'), sum(campus.companies, 'fy25_actual')),
-        worseWhen: 'down',
-        date: campus.last_updated,
       },
     ],
     market: [
@@ -60,30 +56,18 @@ function indicatorsByLayer({ market, hiring, blr, publicData }) {
     ],
     blr_ground: [
       {
-        label: 'Office vacancy',
-        change: pctChange(office.vacancy_rate_pct, office.vacancy_rate_prev_year_pct),
-        worseWhen: 'up',
-        date: office.last_updated,
-      },
-      {
         label: 'Office absorption',
         change: pctChange(office.grade_a_absorption_msqft, office.grade_a_absorption_prev_year),
         worseWhen: 'down',
         date: office.last_updated,
       },
-      {
-        label: 'Vehicle registrations',
-        change: consumer.vehicle_registrations.yoy_change_pct,
-        worseWhen: 'down',
-        date: consumer.last_updated,
-      },
     ],
   }
 }
 
-export function calculateScore({ scores, market, hiring, blr, publicData }) {
+export function calculateScore({ scores, market, blr, publicData }) {
   const { weights, thresholds } = scores.score
-  const indicators = indicatorsByLayer({ market, hiring, blr, publicData })
+  const indicators = indicatorsByLayer({ market, blr, publicData })
 
   const layers = Object.entries(weights).map(([key, weight]) => {
     const items = indicators[key].map(item => ({ ...item, score: indicatorScore(item) }))

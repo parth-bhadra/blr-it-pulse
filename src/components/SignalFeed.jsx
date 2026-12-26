@@ -1,10 +1,9 @@
-import { useRef, useEffect } from 'react'
+import { formatDate } from '../dates.js'
 
 const CATEGORY_COLORS = {
   market: 'var(--red)',
   hiring: 'var(--yellow)',
   blr_ground: 'var(--blue)',
-  education: 'var(--purple)',
 }
 
 export default function SignalFeed({ signals }) {
@@ -55,7 +54,9 @@ export default function SignalFeed({ signals }) {
             }}>
               <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: CATEGORY_COLORS[s.category] || 'var(--accent)', flexShrink: 0 }} />
               {s.text}
-              <span style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--border2)' }}>· {s.source}</span>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: '10px' }}>
+                · {formatDate(s.date)} · <a href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a>
+              </span>
             </div>
           ))}
         </div>

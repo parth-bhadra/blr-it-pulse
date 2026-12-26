@@ -1,25 +1,14 @@
-import { Card, CardHeader, CardBody, IndRow, TwoColGrid } from './ui.jsx'
+import { Card, CardHeader, CardBody, Credit, IndRow, SourceLink, TwoColGrid } from './ui.jsx'
 import { formatDate, formatMonth } from '../dates.js'
 
 const signed = (n) => `${n > 0 ? '+' : ''}${n.toLocaleString('en-IN')}`
 const arrow = (n) => (n < 0 ? '▼' : '▲')
 const direction = (n) => (n < 0 ? 'bad' : n > 0 ? 'good' : 'neutral')
 
-function Credit({ children }) {
-  return (
-    <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '10px' }}>
-      {children}
-    </div>
-  )
-}
-
-function SourceLink({ href, children }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-}
-
 export default function PublicDataLayer({ data }) {
-  const { it_staff, us_software_postings: us, labour_survey } = data
+  const { it_staff, software_exports: exports, us_software_postings: us, labour_survey } = data
   const [previous, latest] = labour_survey.history.slice(-2)
+  const withUtilisation = it_staff.companies.filter(co => co.utilisation_pct !== undefined)
   const shareChange = latest.karnataka_urban_pct - previous.karnataka_urban_pct
 
   return (
@@ -45,6 +34,36 @@ export default function PublicDataLayer({ data }) {
             Worldwide staff. Companies define attrition slightly differently. Source:{' '}
             {it_staff.companies.map((co, i) => (
               <span key={co.name}>{i > 0 && ', '}<SourceLink href={co.source_url}>{co.name}</SourceLink></span>
+            ))}
+          </Credit>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader title="Exports & Utilisation" source="RBI + companies" />
+        <CardBody>
+          <IndRow
+            name="India's software exports"
+            meta={`${exports.year}, from US$${exports.prev_year_usd_bn}bn the year before`}
+            value={`US$${exports.usd_bn}bn`}
+            change={`${arrow(exports.yoy_change_pct)} ${Math.abs(exports.yoy_change_pct)}% YoY`}
+            changeDir={direction(exports.yoy_change_pct)}
+          />
+          {withUtilisation.map(co => (
+            <IndRow
+              key={co.name}
+              name={`${co.name} staff utilisation`}
+              meta={`Share of staff time on client work, excluding trainees · ${formatMonth(co.quarter_end)}`}
+              value={`${co.utilisation_pct}%`}
+              change={`from ${co.year_ago_utilisation_pct}% a year earlier`}
+              changeDir="neutral"
+            />
+          ))}
+          <Credit>
+            {exports.note} TCS and HCLTech do not give utilisation in their results documents. Sources:{' '}
+            <SourceLink href={exports.source_url}>{exports.source}</SourceLink>
+            {withUtilisation.map(co => (
+              <span key={co.name}>, <SourceLink href={co.source_url}>{co.name}</SourceLink></span>
             ))}
           </Credit>
         </CardBody>

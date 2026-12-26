@@ -4,7 +4,7 @@
     "update_frequency": "Job ads weekly (auto). Campus hiring by hand.",
     "sources": [
       "The Adzuna API",
-      "Company press releases"
+      "Company results and executives quoted in the press"
     ],
     "last_updated": "2026-12-26",
     "updated_by": "auto-fetcher",
@@ -12,7 +12,7 @@
       "text": "Job counts marked \"adzuna\" are from The Adzuna API",
       "url": "https://www.adzuna.in"
     },
-    "how_to_update": "Job ads are overwritten by scripts/fetch-hiring-data.py. Campus hiring: use company results or press releases, and update campus_hiring.last_updated."
+    "how_to_update": "Job ads are overwritten by scripts/fetch-hiring-data.py. Campus hiring: after each April's results, record the freshers each company says it hired in the year (not targets), with links, and update campus_hiring.last_updated."
   },
   "job_postings": [
     {
@@ -65,44 +65,41 @@
     }
   ],
   "campus_hiring": {
-    "last_updated": "2026-03-18",
+    "last_updated": "2026-12-26",
     "companies": [
       {
         "name": "TCS",
-        "fy26_target": 40000,
         "fy25_actual": 42000,
-        "fy24_actual": 60000,
-        "signal": "declining",
-        "note": "Significant drop from FY24 peak. Fresher intake being replaced by experienced + AI tools."
+        "fy26_actual": 44000,
+        "fy27_note": "25,000 offers made by April 2026",
+        "source_url": "https://www.businesstoday.in/technology/story/tcs-sees-23000-drop-in-staff-hr-clarifies-reasons-behind-the-decline-525764-2026-04-15",
+        "fy25_source_url": "https://www.businesstoday.in/latest/corporate/story/tcs-infosys-wipros-hiring-top-it-firms-hire-13500-in-fy25-infosys-leads-on-wage-hikes-472491-2025-04-17"
       },
       {
         "name": "Infosys",
-        "fy26_target": 25000,
-        "fy25_actual": 26000,
-        "fy24_actual": 35000,
-        "signal": "declining",
-        "note": "Offer delays common. Many FY25 offers joined late or were rescinded."
+        "fy25_actual": 15000,
+        "fy26_actual": 20000,
+        "fy27_note": "plans at least 20,000",
+        "source_url": "https://www.outlookbusiness.com/corporate/infosys-plans-to-hire-20000-freshers-in-fy27-even-as-quarterly-headcount-dips",
+        "fy25_source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2024-2025/q4/documents/transcripts/press-conference.pdf"
+      },
+      {
+        "name": "HCLTech",
+        "fy25_actual": 7829,
+        "fy26_actual": 11744,
+        "fy27_note": "expects 10,000 to 11,000",
+        "source_url": "https://www.hcltech.com/sites/default/files/document/open/quarter-results/2026-04/hcltech-q4-fy26-investor-release.pdf",
+        "fy25_source_url": "https://www.hcltech.com/sites/default/files/document/open/quarter-results/2025-04/HCLTech-Q4-FY25-Investor-Release.pdf"
       },
       {
         "name": "Wipro",
-        "fy26_target": 12000,
-        "fy25_actual": 13000,
-        "fy24_actual": 20000,
-        "signal": "declining",
-        "note": "Sharpest proportional decline among Big 4."
-      },
-      {
-        "name": "HCL Tech",
-        "fy26_target": 10000,
-        "fy25_actual": 11000,
-        "fy24_actual": 14000,
-        "signal": "declining",
-        "note": "Products division stable, services intake down."
+        "fy25_actual": 10000,
+        "fy26_actual": 7500,
+        "fy27_note": "gave no target",
+        "source_url": "https://www.peoplematters.in/news/business/wipro-hires-7500-freshers-offers-no-fy27-hiring-plan-as-ai-pivot-deepens-49281",
+        "fy25_source_url": "https://www.storyboard18.com/how-it-works/wipro-adds-10000-freshers-in-fy25-remains-cautious-on-wage-hikes-amid-global-uncertainity-62561.htm"
       }
-    ],
-    "total_big4_fy26": 87000,
-    "total_big4_fy24": 129000,
-    "decline_pct": 32.6
+    ]
   },
   "snapshots": [
     {

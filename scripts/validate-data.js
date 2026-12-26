@@ -20,6 +20,8 @@ function error(file, msg) {
   errors++
 }
 
+const isLink = value => /^https:\/\//.test(value)
+
 function check(file, obj, key, type) {
   if (!(key in obj)) {
     error(file, `Missing required key: "${key}"`)
@@ -40,7 +42,6 @@ function validateMarket(data, file) {
   check(file, data.bse_it_index, 'signal', 'string')
 
   if (!Array.isArray(data.bse_it_index?.history)) error(file, 'bse_it_index.history must be an array')
-  if (!Array.isArray(data.it_stocks)) error(file, 'it_stocks must be an array')
   if (!Array.isArray(data.us_layoffs?.history)) error(file, 'us_layoffs.history must be an array')
 
   const validSignals = ['bearish', 'bullish', 'neutral', 'warning']
@@ -68,7 +69,12 @@ function validateHiring(data, file) {
 
   companies.forEach((co, i) => {
     if (!co.name) error(file, `campus_hiring.companies[${i}] missing name`)
-    if (typeof co.fy26_target !== 'number') error(file, `campus_hiring.companies[${i}].fy26_target must be number`)
+    for (const key of ['fy25_actual', 'fy26_actual']) {
+      if (typeof co[key] !== 'number') error(file, `campus_hiring.companies[${i}].${key} must be number`)
+    }
+    for (const key of ['source_url', 'fy25_source_url']) {
+      if (!isLink(co[key])) error(file, `campus_hiring.companies[${i}].${key} must be a link`)
+    }
   })
 }
 
@@ -76,7 +82,6 @@ function validateHiring(data, file) {
 function validateBLR(data, file) {
   console.log('  Checking blr-ground.json...')
   check(file, data, 'commercial_realestate', 'object')
-  check(file, data, 'consumer_economy', 'object')
 
   const re = data.commercial_realestate
   if (re) {
@@ -86,26 +91,19 @@ function validateBLR(data, file) {
   }
 }
 
-// ── education.json ────────────────────────────────────────────────────────────
-function validateEducation(data, file) {
-  console.log('  Checking education.json...')
-  check(file, data, 'placement_rates', 'object')
-  if (!Array.isArray(data.role_risk_matrix)) error(file, 'role_risk_matrix must be an array')
+// ── india-layoffs.json ────────────────────────────────────────────────────────
+function validateIndiaLayoffs(data, file) {
+  console.log('  Checking india-layoffs.json...')
+  if (!Array.isArray(data.layoffs)) { error(file, 'layoffs must be an array'); return }
 
-  const pr = data.placement_rates
-  if (pr) {
-    if (typeof pr.overall_placement_pct !== 'number') error(file, 'placement_rates.overall_placement_pct must be number')
-    if (pr.overall_placement_pct < 0 || pr.overall_placement_pct > 100) {
-      error(file, 'placement_rates.overall_placement_pct must be 0–100')
+  data.layoffs.forEach((item, i) => {
+    const ctx = `layoffs[${i}]`
+    for (const key of ['company', 'jobs', 'note', 'source']) {
+      if (!item[key]) error(file, `${ctx} missing ${key}`)
     }
-  }
-
-  const validRisk = ['critical', 'high', 'moderate', 'low', 'very_low', 'growing']
-  data.role_risk_matrix?.forEach((r, i) => {
-    if (!r.role) error(file, `role_risk_matrix[${i}] missing role`)
-    if (!validRisk.includes(r.risk_level)) {
-      error(file, `role_risk_matrix[${i}].risk_level "${r.risk_level}" not in [${validRisk.join(', ')}]`)
-    }
+    if (!/^\d{4}-\d{2}$/.test(item.date)) error(file, `${ctx}.date must be YYYY-MM`)
+    if (!['confirmed', 'reported'].includes(item.status)) error(file, `${ctx}.status must be confirmed or reported`)
+    if (!isLink(item.source_url)) error(file, `${ctx}.source_url must be a link`)
   })
 }
 
@@ -115,12 +113,15 @@ function validateScores(data, file) {
   check(file, data, 'score', 'object')
   check(file, data.score ?? {}, 'weights', 'object')
   check(file, data.score ?? {}, 'thresholds', 'object')
+  check(file, data.score?.rule_change ?? {}, 'date', 'string')
+  check(file, data.score?.rule_change ?? {}, 'text', 'string')
   if (!Array.isArray(data.signal_feed)) error(file, 'signal_feed must be an array')
 
   data.signal_feed?.forEach((s, i) => {
     if (!s.id) error(file, `signal_feed[${i}] missing id`)
     if (!s.text) error(file, `signal_feed[${i}] missing text`)
     if (!s.date) error(file, `signal_feed[${i}] missing date`)
+    if (!isLink(s.url)) error(file, `signal_feed[${i}].url must be a link`)
     // Validate date format YYYY-MM-DD
     if (s.date && !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) {
       error(file, `signal_feed[${i}].date "${s.date}" must be YYYY-MM-DD format`)
@@ -140,6 +141,10 @@ function validatePublicData(data, file) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(co.quarter_end)) error(file, `it_staff.companies[${i}].quarter_end must be YYYY-MM-DD`)
     if (!co.source_url) error(file, `it_staff.companies[${i}] missing source_url`)
   })
+
+  const exports = data.software_exports ?? {}
+  for (const key of ['usd_bn', 'prev_year_usd_bn', 'yoy_change_pct']) check(file, exports, key, 'number')
+  if (!isLink(exports.source_url)) error(file, 'software_exports.source_url must be a link')
 
   if (typeof data.us_software_postings?.yoy_change_pct !== 'number') error(file, 'us_software_postings.yoy_change_pct must be number')
 
@@ -166,7 +171,7 @@ const validators = {
   'market.json': validateMarket,
   'hiring.json': validateHiring,
   'blr-ground.json': validateBLR,
-  'education.json': validateEducation,
+  'india-layoffs.json': validateIndiaLayoffs,
   'public-data.json': validatePublicData,
   'scores.json': validateScores,
 }
@@ -198,7 +203,6 @@ if (errors === 0) {
     const { composite, label } = calculateScore({
       scores: load('scores.json'),
       market: load('market.json'),
-      hiring: load('hiring.json'),
       blr: load('blr-ground.json'),
       publicData: load('public-data.json'),
     })

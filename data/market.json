@@ -1,11 +1,10 @@
 {
   "_meta": {
-    "description": "Market-level signals: Nifty IT index, IT major stock data, global tech layoffs",
-    "update_frequency": "Weekly (auto) + Manual for commentary",
+    "description": "Market-level signals: Nifty IT index, Nifty 50, global tech layoffs",
+    "update_frequency": "Indices weekly (auto). Layoffs by hand.",
     "sources": [
-      "NSE/BSE",
-      "Layoffs.fyi",
-      "Company quarterly reports"
+      "NSE",
+      "Layoffs.fyi"
     ],
     "last_updated": "2026-12-26",
     "updated_by": "auto-fetcher"
@@ -84,51 +83,12 @@
       "value": 26142
     }
   },
-  "it_stocks": [
-    {
-      "ticker": "TCS",
-      "name": "Tata Consultancy Services",
-      "price_inr": 2475,
-      "signal": "neutral",
-      "hiring_guidance": "~40,000 freshers FY26 (down from 60K in FY24)",
-      "utilisation_pct": 82,
-      "commentary": "Utilisation rising without headcount growth — AI-augmented delivery"
-    },
-    {
-      "ticker": "INFY",
-      "name": "Infosys",
-      "price_inr": 1084,
-      "signal": "neutral",
-      "hiring_guidance": "~25,000 freshers FY26, offer delays reported",
-      "utilisation_pct": 81,
-      "commentary": "Guidance maintained but fresher joining timelines stretched"
-    },
-    {
-      "ticker": "WIPRO",
-      "name": "Wipro",
-      "price_inr": 182,
-      "signal": "bearish",
-      "hiring_guidance": "~12,000 freshers FY26",
-      "utilisation_pct": 80,
-      "commentary": "Headcount flat, utilisation up — fewer hires needed per project"
-    },
-    {
-      "ticker": "HCLTECH",
-      "name": "HCL Technologies",
-      "price_inr": 1394,
-      "signal": "neutral",
-      "hiring_guidance": "~10,000 freshers FY26",
-      "utilisation_pct": 83,
-      "commentary": "Products division growing; services headcount flat"
-    }
-  ],
   "us_layoffs": {
     "last_updated": "2026-12-20",
     "ytd_2026": 165118,
     "ytd_2026_companies": 407,
     "full_year_2025": 122606,
     "ai_attributed_pct": 66,
-    "lag_effect_quarters": "2-3",
     "signal": "bearish",
     "history": [
       {
@@ -228,51 +188,12 @@
           "value": 26142
         }
       },
-      "it_stocks": [
-        {
-          "ticker": "TCS",
-          "name": "Tata Consultancy Services",
-          "price_inr": 2475,
-          "signal": "neutral",
-          "hiring_guidance": "~40,000 freshers FY26 (down from 60K in FY24)",
-          "utilisation_pct": 82,
-          "commentary": "Utilisation rising without headcount growth — AI-augmented delivery"
-        },
-        {
-          "ticker": "INFY",
-          "name": "Infosys",
-          "price_inr": 1084,
-          "signal": "neutral",
-          "hiring_guidance": "~25,000 freshers FY26, offer delays reported",
-          "utilisation_pct": 81,
-          "commentary": "Guidance maintained but fresher joining timelines stretched"
-        },
-        {
-          "ticker": "WIPRO",
-          "name": "Wipro",
-          "price_inr": 182,
-          "signal": "bearish",
-          "hiring_guidance": "~12,000 freshers FY26",
-          "utilisation_pct": 80,
-          "commentary": "Headcount flat, utilisation up — fewer hires needed per project"
-        },
-        {
-          "ticker": "HCLTECH",
-          "name": "HCL Technologies",
-          "price_inr": 1394,
-          "signal": "neutral",
-          "hiring_guidance": "~10,000 freshers FY26",
-          "utilisation_pct": 83,
-          "commentary": "Products division growing; services headcount flat"
-        }
-      ],
       "us_layoffs": {
         "last_updated": "2026-12-20",
         "ytd_2026": 165118,
         "ytd_2026_companies": 407,
         "full_year_2025": 122606,
         "ai_attributed_pct": 66,
-        "lag_effect_quarters": "2-3",
         "signal": "bearish",
         "history": [
           {
