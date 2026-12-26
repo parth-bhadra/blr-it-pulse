@@ -22,7 +22,7 @@ Built for IT professionals in Bangalore who want to track — not guess — how 
 The dashboard is organized into 4 signal layers, each updated at different cadences:
 
 ### Layer 1 — Market signals (weekly, auto)
-- BSE IT Index and major IT stocks (TCS, Infosys, Wipro, HCL)
+- Nifty IT Index and major IT stocks (TCS, Infosys, Wipro, HCL)
 - US tech layoff volumes via Layoffs.fyi — historically precedes Bangalore impact by 2–3 quarters
 - Utilisation rates from quarterly earnings commentary
 
@@ -121,7 +121,7 @@ Get free Adzuna API keys at [developer.adzuna.com](https://developer.adzuna.com)
 ```
 blr-it-pulse/
 ├── data/                    # ← All tracked indicator data (community-maintained)
-│   ├── market.json          # BSE IT index, stocks, US layoffs
+│   ├── market.json          # Nifty IT index, stocks, US layoffs
 │   ├── hiring.json          # Job postings, campus hiring
 │   ├── blr-ground.json      # Real estate, consumer economy
 │   ├── education.json       # College placements, role risk matrix
@@ -147,7 +147,7 @@ blr-it-pulse/
 ├── scripts/
 │   ├── validate-data.js     # JSON schema validator (run in CI)
 │   ├── fetch-all-data.py     # Master script (runs all fetchers)
-│   ├── fetch-market-data.py  # BSE IT Index & stock prices
+│   ├── fetch-market-data.py  # Nifty IT Index & stock prices
 │   └── fetch-hiring-data.py  # Job counts (Adzuna API / Naukri)
 │
 ├── .github/
@@ -192,7 +192,7 @@ The goal is not to spread fear. It's to replace anxiety with information.
 
 ## Roadmap
 
-- [x] Auto-fetch BSE IT index via Yahoo Finance API
+- [x] Auto-fetch Nifty IT index via Yahoo Finance API
 - [x] Historical snapshots (preserved on each auto-update)
 - [ ] Auto-fetch Layoffs.fyi RSS feed via GitHub Action
 - [ ] Historical score chart (composite score over time)

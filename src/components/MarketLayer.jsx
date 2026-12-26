@@ -67,7 +67,7 @@ export default function MarketLayer({ market }) {
   const bseChartData = {
     labels: bse_it_index.history.map(h => h.date),
     datasets: [{
-      label: 'BSE IT Index',
+      label: 'Nifty IT Index',
       data: bse_it_index.history.map(h => h.value),
       borderColor: '#f43f5e',
       backgroundColor: 'rgba(244,63,94,0.08)',
@@ -90,7 +90,7 @@ export default function MarketLayer({ market }) {
     labels: bse_it_index.history.map(h => h.date),
     datasets: [
       {
-        label: 'BSE IT Index',
+        label: 'Nifty IT Index',
         data: bse_it_index.history.map(h => h.value),
         borderColor: '#f43f5e',
         backgroundColor: 'rgba(244,63,94,0.08)',
@@ -117,12 +117,12 @@ export default function MarketLayer({ market }) {
 
   return (
     <TwoColGrid>
-      {/* BSE IT Index */}
+      {/* Nifty IT Index */}
       <Card>
-        <CardHeader title="BSE IT Index + IT Majors" source="NSE · weekly" />
+        <CardHeader title="Nifty IT Index + IT Majors" source="NSE · weekly" />
         <CardBody>
           <IndRow
-            name="BSE IT Index"
+            name="Nifty IT Index"
             meta="Trailing 6-month trend"
             value={`₹${bse_it_index.current.toLocaleString('en-IN')}`}
             change={`${itChange < 0 ? '▼' : '▲'} ${Math.abs(itChange).toFixed(1)}% since ${formatMonth(bse_it_index.history[0].date)}`}
@@ -142,7 +142,7 @@ export default function MarketLayer({ market }) {
           {/* Combined comparison chart */}
           <div style={{ marginTop: '16px' }}>
             <div style={{ fontSize: '11px', fontWeight: '600', color: '#374151', marginBottom: '8px' }}>
-              BSE IT vs Nifty 50 (6-month)
+              Nifty IT vs Nifty 50 (6-month)
             </div>
             <div style={{ height: '90px' }}>
               <Line data={combinedChartData} options={chartOptsWithLabels} />

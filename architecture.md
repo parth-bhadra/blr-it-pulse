@@ -39,14 +39,14 @@ blr-it-pulse/
 │       └── data_point.yml
 │
 ├── data/                    # Tracked indicator data
-│   ├── market.json         # BSE IT index, IT stocks, US layoffs
+│   ├── market.json         # Nifty IT index, IT stocks, US layoffs
 │   ├── hiring.json         # Job postings, campus hiring
 │   ├── blr-ground.json     # Real estate, consumer economy
 │   ├── education.json      # Placements, role risk matrix
 │   └── scores.json         # Composite risk score
 │
 ├── scripts/
-│   ├── fetch-market-data.py   # Fetches BSE index, stock prices
+│   ├── fetch-market-data.py   # Fetches Nifty IT index, stock prices
 │   ├── fetch-hiring-data.py   # Fetches job counts (Adzuna + Naukri)
 │   ├── fetch-all-data.py      # Runs both fetchers
 │   └── validate-data.js       # JSON schema validator
@@ -87,7 +87,7 @@ blr-it-pulse/
 
 | Data | Source | Automatable |
 |------|--------|-------------|
-| BSE IT Index | Yahoo Finance (`^CNXIT`) | ✅ Yes |
+| Nifty IT Index | Yahoo Finance (`^CNXIT`) | ✅ Yes |
 | Nifty 50 | Yahoo Finance (`^NSEI`) | ✅ Yes |
 | Stock prices | Yahoo Finance (TCS.NS, etc.) | ✅ Yes |
 | Job posting counts | Adzuna API + Naukri scrape | ⚠️ Partial |
@@ -160,7 +160,7 @@ App (App.jsx)
 ### Market Data Fetcher (`scripts/fetch-market-data.py`)
 
 Fetches from Yahoo Finance:
-- BSE IT Index (`^CNXIT`) and Nifty 50 (`^NSEI`), with the last close of each of the past 6 months
+- Nifty IT Index (`^CNXIT`) and Nifty 50 (`^NSEI`), with the last close of each of the past 6 months
 - Stock prices: TCS, INFY, WIPRO, HCLTECH
 - Auto-calculates signal based on trend
 
