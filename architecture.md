@@ -39,11 +39,11 @@ blr-it-pulse/
 │       └── data_point.yml
 │
 ├── data/                    # Tracked indicator data
-│   ├── market.json         # Nifty IT index, IT stocks, US layoffs
+│   ├── market.json         # Nifty IT index, IT stocks, global layoffs
 │   ├── hiring.json         # Job postings, campus hiring
 │   ├── blr-ground.json     # Real estate, consumer economy
 │   ├── education.json      # Placements, role risk matrix
-│   └── scores.json         # Composite risk score
+│   └── scores.json         # Score weights + signal feed
 │
 ├── scripts/
 │   ├── fetch-market-data.py   # Fetches Nifty IT index, stock prices

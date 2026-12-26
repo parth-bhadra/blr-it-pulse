@@ -1,18 +1,11 @@
 {
   "_meta": {
-    "description": "Composite risk score configuration and signal weights. Maintainer-editable.",
+    "description": "Risk score weights and thresholds (the score itself is calculated in src/score.js), and the signal feed. Maintainer-editable.",
     "last_updated": "2026-03-18"
   },
   "score": {
-    "composite": 65,
-    "label": "ELEVATED",
-    "description": "Aggregated from 14 indicators across market, hiring, real estate, and sentiment. Score above 70 = high structural risk.",
-    "layers": {
-      "hiring": { "score": 72, "weight": 0.35, "signal": "bearish" },
-      "market": { "score": 68, "weight": 0.30, "signal": "bearish" },
-      "blr_ground": { "score": 55, "weight": 0.20, "signal": "warning" },
-      "sentiment": { "score": 61, "weight": 0.15, "signal": "warning" }
-    },
+    "description": "Calculated from year-over-year changes in 7 indicators. 50 means no change from a year ago; above 70 means high structural risk.",
+    "weights": { "hiring": 35, "market": 30, "blr_ground": 20 },
     "thresholds": {
       "low": { "max": 40, "label": "LOW", "color": "green" },
       "moderate": { "max": 55, "label": "MODERATE", "color": "blue" },

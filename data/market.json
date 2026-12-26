@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Market-level signals: Nifty IT index, IT major stock data, US layoffs",
+    "description": "Market-level signals: Nifty IT index, IT major stock data, global tech layoffs",
     "update_frequency": "Weekly (auto) + Manual for commentary",
     "sources": [
       "NSE/BSE",
@@ -41,7 +41,11 @@
       }
     ],
     "signal": "neutral",
-    "note": "+2.8% since Jul 2026"
+    "note": "+2.8% since Jul 2026",
+    "year_ago": {
+      "date": "2025-12-24",
+      "value": 38975
+    }
   },
   "nifty_50": {
     "label": "Nifty 50",
@@ -74,7 +78,11 @@
       }
     ],
     "signal": "neutral",
-    "note": "+3.7% since Jul 2026"
+    "note": "+3.7% since Jul 2026",
+    "year_ago": {
+      "date": "2025-12-24",
+      "value": 26142
+    }
   },
   "it_stocks": [
     {
@@ -115,32 +123,33 @@
     }
   ],
   "us_layoffs": {
-    "last_updated": "2026-03-18",
-    "ytd_2026": 30000,
-    "ytd_2026_companies": 45,
-    "full_year_2025": 124000,
-    "ai_attributed_pct": 38,
+    "last_updated": "2026-12-20",
+    "ytd_2026": 165118,
+    "ytd_2026_companies": 407,
+    "full_year_2025": 122606,
+    "ai_attributed_pct": 66,
     "lag_effect_quarters": "2-3",
     "signal": "bearish",
     "history": [
       {
-        "period": "Q2 2025",
-        "count": 28000
+        "period": "2023",
+        "count": 265660
       },
       {
-        "period": "Q3 2025",
-        "count": 31000
+        "period": "2024",
+        "count": 152922
       },
       {
-        "period": "Q4 2025",
-        "count": 38000
+        "period": "2025",
+        "count": 122606
       },
       {
-        "period": "Q1 2026",
-        "count": 30000
+        "period": "2026 to 20 Dec",
+        "count": 165118
       }
     ],
-    "note": "US tech layoffs lead Bangalore impact by ~2-3 quarters historically"
+    "note": "Tech layoffs worldwide, not only in the US. AI share is Layoffs.fyi's count of cuts that the company or press tied to AI.",
+    "source_url": "https://layoffs.fyi"
   },
   "snapshots": [
     {
@@ -176,7 +185,11 @@
           }
         ],
         "signal": "neutral",
-        "note": "+2.8% since Jul 2026"
+        "note": "+2.8% since Jul 2026",
+        "year_ago": {
+          "date": "2025-12-24",
+          "value": 38975
+        }
       },
       "nifty_50": {
         "label": "Nifty 50",
@@ -209,7 +222,11 @@
           }
         ],
         "signal": "neutral",
-        "note": "+3.7% since Jul 2026"
+        "note": "+3.7% since Jul 2026",
+        "year_ago": {
+          "date": "2025-12-24",
+          "value": 26142
+        }
       },
       "it_stocks": [
         {
@@ -250,32 +267,33 @@
         }
       ],
       "us_layoffs": {
-        "last_updated": "2026-03-18",
-        "ytd_2026": 30000,
-        "ytd_2026_companies": 45,
-        "full_year_2025": 124000,
-        "ai_attributed_pct": 38,
+        "last_updated": "2026-12-20",
+        "ytd_2026": 165118,
+        "ytd_2026_companies": 407,
+        "full_year_2025": 122606,
+        "ai_attributed_pct": 66,
         "lag_effect_quarters": "2-3",
         "signal": "bearish",
         "history": [
           {
-            "period": "Q2 2025",
-            "count": 28000
+            "period": "2023",
+            "count": 265660
           },
           {
-            "period": "Q3 2025",
-            "count": 31000
+            "period": "2024",
+            "count": 152922
           },
           {
-            "period": "Q4 2025",
-            "count": 38000
+            "period": "2025",
+            "count": 122606
           },
           {
-            "period": "Q1 2026",
-            "count": 30000
+            "period": "2026 to 20 Dec",
+            "count": 165118
           }
         ],
-        "note": "US tech layoffs lead Bangalore impact by ~2-3 quarters historically"
+        "note": "Tech layoffs worldwide, not only in the US. AI share is Layoffs.fyi's count of cuts that the company or press tied to AI.",
+        "source_url": "https://layoffs.fyi"
       }
     }
   ]
