@@ -6,12 +6,12 @@
       "NSE",
       "Layoffs.fyi"
     ],
-    "last_updated": "2026-12-26",
+    "last_updated": "2026-12-28",
     "updated_by": "auto-fetcher"
   },
   "bse_it_index": {
     "label": "Nifty IT Index",
-    "current": 31582,
+    "current": 31872,
     "unit": "INR points",
     "history": [
       {
@@ -36,19 +36,19 @@
       },
       {
         "date": "2026-12-01",
-        "value": 31582
+        "value": 31872
       }
     ],
     "signal": "neutral",
-    "note": "+2.8% since Jul 2026",
+    "note": "+3.8% since Jul 2026",
     "year_ago": {
-      "date": "2025-12-24",
-      "value": 38975
+      "date": "2025-12-29",
+      "value": 38283
     }
   },
   "nifty_50": {
     "label": "Nifty 50",
-    "current": 25280,
+    "current": 25391,
     "unit": "INR points",
     "history": [
       {
@@ -73,14 +73,14 @@
       },
       {
         "date": "2026-12-01",
-        "value": 25280
+        "value": 25391
       }
     ],
     "signal": "neutral",
-    "note": "+3.7% since Jul 2026",
+    "note": "+4.1% since Jul 2026",
     "year_ago": {
-      "date": "2025-12-24",
-      "value": 26142
+      "date": "2025-12-29",
+      "value": 25942
     }
   },
   "us_layoffs": {
@@ -112,6 +112,111 @@
     "source_url": "https://layoffs.fyi"
   },
   "snapshots": [
+    {
+      "date": "2026-12-28",
+      "bse_it_index": {
+        "label": "Nifty IT Index",
+        "current": 31872,
+        "unit": "INR points",
+        "history": [
+          {
+            "date": "2026-07-01",
+            "value": 30709
+          },
+          {
+            "date": "2026-08-01",
+            "value": 31191
+          },
+          {
+            "date": "2026-09-01",
+            "value": 27705
+          },
+          {
+            "date": "2026-10-01",
+            "value": 32607
+          },
+          {
+            "date": "2026-11-01",
+            "value": 33444
+          },
+          {
+            "date": "2026-12-01",
+            "value": 31872
+          }
+        ],
+        "signal": "neutral",
+        "note": "+3.8% since Jul 2026",
+        "year_ago": {
+          "date": "2025-12-29",
+          "value": 38283
+        }
+      },
+      "nifty_50": {
+        "label": "Nifty 50",
+        "current": 25391,
+        "unit": "INR points",
+        "history": [
+          {
+            "date": "2026-07-01",
+            "value": 24384
+          },
+          {
+            "date": "2026-08-01",
+            "value": 24080
+          },
+          {
+            "date": "2026-09-01",
+            "value": 22620
+          },
+          {
+            "date": "2026-10-01",
+            "value": 23053
+          },
+          {
+            "date": "2026-11-01",
+            "value": 26151
+          },
+          {
+            "date": "2026-12-01",
+            "value": 25391
+          }
+        ],
+        "signal": "neutral",
+        "note": "+4.1% since Jul 2026",
+        "year_ago": {
+          "date": "2025-12-29",
+          "value": 25942
+        }
+      },
+      "us_layoffs": {
+        "last_updated": "2026-12-20",
+        "ytd_2026": 165118,
+        "ytd_2026_companies": 407,
+        "full_year_2025": 122606,
+        "ai_attributed_pct": 66,
+        "signal": "bearish",
+        "history": [
+          {
+            "period": "2023",
+            "count": 265660
+          },
+          {
+            "period": "2024",
+            "count": 152922
+          },
+          {
+            "period": "2025",
+            "count": 122606
+          },
+          {
+            "period": "2026 to 20 Dec",
+            "count": 165118
+          }
+        ],
+        "note": "Tech layoffs worldwide, not only in the US. AI share is Layoffs.fyi's count of cuts that the company or press tied to AI.",
+        "source_url": "https://layoffs.fyi"
+      }
+    },
     {
       "date": "2026-12-26",
       "bse_it_index": {
