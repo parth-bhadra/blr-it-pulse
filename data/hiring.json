@@ -6,7 +6,7 @@
       "The Adzuna API",
       "Company results and executives quoted in the press"
     ],
-    "last_updated": "2026-12-26",
+    "last_updated": "2026-12-28",
     "updated_by": "auto-fetcher",
     "attribution": {
       "text": "Job counts marked \"adzuna\" are from The Adzuna API",
@@ -18,48 +18,48 @@
     {
       "id": "manual_qa",
       "label": "Manual QA / Testing",
-      "current_postings": 552,
-      "date": "2026-12-26",
+      "current_postings": 547,
+      "date": "2026-12-28",
       "source": "adzuna",
       "query": "manual testing"
     },
     {
       "id": "l1_l2_support",
       "label": "L1 / L2 IT Support",
-      "current_postings": 77,
-      "date": "2026-12-26",
+      "current_postings": 75,
+      "date": "2026-12-28",
       "source": "adzuna",
       "query": "helpdesk"
     },
     {
       "id": "fresher_it",
       "label": "Fresher IT (0–2 yrs)",
-      "current_postings": 133,
-      "date": "2026-12-26",
+      "current_postings": 130,
+      "date": "2026-12-28",
       "source": "adzuna",
       "query": "fresher [it-jobs]"
     },
     {
       "id": "data_engineering",
       "label": "Data Engineering",
-      "current_postings": 3333,
-      "date": "2026-12-26",
+      "current_postings": 3299,
+      "date": "2026-12-28",
       "source": "adzuna",
       "query": "data engineer"
     },
     {
       "id": "ai_ml",
       "label": "AI / ML Engineering",
-      "current_postings": 2465,
-      "date": "2026-12-26",
+      "current_postings": 2454,
+      "date": "2026-12-28",
       "source": "adzuna",
       "query": "machine learning"
     },
     {
       "id": "cloud_security",
       "label": "Cloud / Cybersecurity",
-      "current_postings": 1827,
-      "date": "2026-12-26",
+      "current_postings": 1819,
+      "date": "2026-12-28",
       "source": "adzuna",
       "query": "cloud security"
     }
@@ -102,6 +102,41 @@
     ]
   },
   "snapshots": [
+    {
+      "date": "2026-12-28",
+      "job_counts": {
+        "manual_qa": {
+          "count": 547,
+          "source": "adzuna",
+          "query": "manual testing"
+        },
+        "l1_l2_support": {
+          "count": 75,
+          "source": "adzuna",
+          "query": "helpdesk"
+        },
+        "fresher_it": {
+          "count": 130,
+          "source": "adzuna",
+          "query": "fresher [it-jobs]"
+        },
+        "data_engineering": {
+          "count": 3299,
+          "source": "adzuna",
+          "query": "data engineer"
+        },
+        "ai_ml": {
+          "count": 2454,
+          "source": "adzuna",
+          "query": "machine learning"
+        },
+        "cloud_security": {
+          "count": 1819,
+          "source": "adzuna",
+          "query": "cloud security"
+        }
+      }
+    },
     {
       "date": "2026-12-26",
       "job_counts": {
